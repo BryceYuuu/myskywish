@@ -1,20 +1,15 @@
 <div align="center">
 
-# My Sky Wish
+# MySkyWish
 
-**If a lantern drifted over your city tonight, what would you want to find inside?**
+**What would you write on a sky lantern tonight?**
 
-[Release a lantern](https://myskywish.com/)　 ·　[Watch the 60-second film](https://bryceyuuu.github.io/myskywish/)　 ·　[简体中文](README.md)
+Choose one of 234 cities, write a wish and send it into the night sky on a lantern.  
+Or open a lantern drifting by and leave a few words for the stranger who lit it.
 
-[![A pair of red mittens releases a wish into the night sky](docs/media/lantern.webp)](https://bryceyuuu.github.io/myskywish/)
-
-<sub>A short film by Bryce Yu · 01:00 · <a href="docs/media/myskywish.mp4">MP4 with sound</a></sub>
+**[Release a lantern ↗](https://myskywish.com/)**　 ·　[Explore cities](https://myskywish.com/city-3d)　 ·　[简体中文](README.md)
 
 </div>
-
-Some thoughts feel too big to send in a text and too small to keep in a notebook forever.
-
-Write yours on a sky lantern. Pick a city. Let go. Or stop for a moment and read someone else's wish. They might be dreaming of opening a midnight bookshop, or getting ready for their first job interview. You might know just what to say.
 
 ## One sky, 234 cities
 
@@ -62,6 +57,14 @@ For a live deployment use your own Supabase project, apply the [migrations](supa
 
 ## Author and license
 
-Created by **[Bryce Yu](https://github.com/BryceYuuu)** · [Play My Sky Wish](https://myskywish.com/)
+Created by **[Bryce Yu](https://github.com/BryceYuuu)** · [Play MySkyWish](https://myskywish.com/)
 
 Original code is released under [AGPL-3.0-only](LICENSE). If you operate a modified version over a network, prominently offer its users the corresponding source at no charge. Set `NEXT_PUBLIC_SOURCE_URL` at build time to point the navigation link at the source for your running version. [Branding, media, fonts and third-party data](THIRD_PARTY.md) have separate terms.
+
+---
+
+<div align="center">
+
+[观看 60 秒短片 · Watch the 60-second film ↗](https://bryceyuuu.github.io/myskywish/)
+
+</div>

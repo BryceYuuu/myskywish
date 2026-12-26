@@ -1,48 +1,48 @@
 <div align="center">
 
-# 灵感星球 &nbsp; My Sky Wish
+# MySkyWish · 灵感星球
 
-**如果今晚有一盏灯飘过你的城市，你希望里面写着什么？**
+**今晚，你想把哪句话写进一盏灯里？**  
+*What would you write on a sky lantern tonight?*
 
-[现在去放一盏灯](https://myskywish.com/)　 ·　[看 60 秒短片](https://bryceyuuu.github.io/myskywish/)　 ·　[English](README.en.md)
+从 234 座城市里选一座，写下愿望，让一盏孔明灯带它升空。  
+也可以点开一盏路过的灯，给远方的陌生人回一句话。
 
-[![一双戴着红手套的手将愿望灯送上夜空。点击观看 60 秒宣传片](docs/media/lantern.webp)](https://bryceyuuu.github.io/myskywish/)
+Choose one of 234 cities, write a wish and send it into the night sky on a lantern.  
+Or open a lantern drifting by and leave a few words for the stranger who lit it.
 
-<sub>《My Sky Wish》 · 01:00 · Bryce Yu　 /　<a href="docs/media/myskywish.mp4">MP4 原声版</a></sub>
+**[去放一盏灯 · Release a lantern ↗](https://myskywish.com/)**　 ·　[探索城市 · Explore cities](https://myskywish.com/city-3d)
 
 </div>
 
-有些话，发给熟人太郑重，留在备忘录里又有点可惜。
+### 南京 · Nanjing
 
-在灵感星球，你可以把它写进一盏孔明灯，选一座城，轻轻放手。也可以在别人的灯前停一会儿。有人想开一家深夜书店，有人正为第一场面试紧张。也许你刚好知道，该回一句什么。
+[![南京秦淮河的画舫与石拱桥 · A painted boat on the Qinhuai River at dusk](docs/media/cn-nanjing.jpg)](https://myskywish.com/city-3d/cn-nanjing)
 
-**[选一座城市出发 →](https://myskywish.com/city-3d)**　234 座城市，共享一片天空。
+等画舫从桥洞里驶出来，看船头轻轻推开一河灯影。  
+Watch a painted boat slip under the bridge and part the reflections on the Qinhuai.
 
-## 你可以从这里开始
+### 爱丁堡 · Edinburgh
 
-### [南京　·　秦淮灯影 ↗](https://myskywish.com/city-3d/cn-nanjing)
+[![爱丁堡王子街与钟楼 · Princes Street and the Balmoral clock tower](docs/media/gb-edinburgh.jpg)](https://myskywish.com/city-3d/gb-edinburgh)
 
-等画舫从桥洞里驶出来，看河面上的灯火被船头轻轻推开。
+沿着钟楼望向王子街，石墙上还有余晖，街角的窗子已经亮了。  
+Look down Princes Street from the clock tower. The first windows glow while the stone still catches the sun.
 
-[![南京的画舫、石拱桥和秦淮河两岸的茶楼](docs/media/cn-nanjing.jpg)](https://myskywish.com/city-3d/cn-nanjing)
+### 上海 · Shanghai
 
-### [爱丁堡　·　王子街 ↗](https://myskywish.com/city-3d/gb-edinburgh)
+[![上海黄浦江落日 · A riverboat beneath the Shanghai skyline at sunset](docs/media/cn-shanghai.jpg)](https://myskywish.com/city-3d/cn-shanghai)
 
-沿着钟楼往街道深处看。远处的石墙还沐着日光，街角的窗子已经亮了起来。
+日落时，黄浦江上的一艘小船正从整座城市的倒影里经过。  
+At sunset, a little boat crosses the reflection of the entire Shanghai skyline.
 
-[![爱丁堡王子街的巴尔莫勒尔钟楼与层层石砌街屋](docs/media/gb-edinburgh.jpg)](https://myskywish.com/city-3d/gb-edinburgh)
-
-### [上海　·　黄浦江落日 ↗](https://myskywish.com/city-3d/cn-shanghai)
-
-把视线放低一点，江心那艘小船，正从整座城市的倒影里经过。
-
-[![黄浦江上的游船与夕阳中的陆家嘴天际线](docs/media/cn-shanghai.jpg)](https://myskywish.com/city-3d/cn-shanghai)
-
-<sub>三张均为游戏实机画面。地图数据 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · 地形 [Mapzen Terrain](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) · [完整署名](THIRD_PARTY.md)</sub>
+<sub>游戏实机画面 · In-game captures · [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [Mapzen Terrain](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) · [完整署名 · Credits](THIRD_PARTY.md)</sub>
 
 ---
 
 ## 从一份地图到一座会呼吸的城市
+
+[English · Architecture, setup and licensing](README.en.md#inside-the-renderer)
 
 网站使用 Next.js App Router、React 和 TypeScript。地球与城市视图结合 Three.js、React Three Fiber 和 MapLibre GL JS。想从源码里找一艘船，可以从[南京画舫](src/components/city3d/nanjing/boats.tsx)开始。
 
@@ -103,3 +103,11 @@ console.table(performance.getEntriesByType('measure')
 原创程序代码采用 [GNU AGPL-3.0-only](LICENSE)。如果你修改程序并作为网络服务提供给用户，请在界面显著位置向这些用户免费提供运行版本的对应源码。公开版本的导航栏有 GitHub 入口，构建时通过 `NEXT_PUBLIC_SOURCE_URL` 指向你实际部署版本的源码。
 
 地图、字体、音频、美术、影片和品牌分别适用[素材与第三方说明](THIRD_PARTY.md)。欢迎通过 Issue 或 Pull Request 分享改进，请先移除个人信息和凭据。
+
+---
+
+<div align="center">
+
+[观看 60 秒短片 · Watch the 60-second film ↗](https://bryceyuuu.github.io/myskywish/)
+
+</div>

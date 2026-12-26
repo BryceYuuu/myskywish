@@ -12,7 +12,7 @@ Copyright © 2026 Bryce Yu. Original program code in this distribution is licens
 
 ## Artwork and sound
 
-The My Sky Wish and 灵感星球 names, marks, generated city illustrations, original artwork, screenshots, short film and project-specific recordings are separate from the code license. Rights in original media are reserved where applicable. The bundled project media may be used to run, study and test this project locally. For a public fork, use your own branding and artwork or obtain permission for project media. Independently licensed material keeps its own terms.
+The MySkyWish and 灵感星球 names, marks, generated city illustrations, original artwork, screenshots, short film and project-specific recordings are separate from the code license. Rights in original media are reserved where applicable. The bundled project media may be used to run, study and test this project locally. For a public fork, use your own branding and artwork or obtain permission for project media. Independently licensed material keeps its own terms.
 
 - [Floating city illustrations](public/assets/cities/) include AI-assisted artistic interpretations. They are not geographic surveys. The [generation inventory](public/assets/cities/sources.json) covers an earlier subset.
 - [Sound credits](public/audio/credits.txt) contain creators, source URLs, edits and individual license links. These include Blanket ambience under CC BY 4.0 or CC0 and a CC0 arrangement of a public-domain composition. Retain the applicable attribution and modification notices.
