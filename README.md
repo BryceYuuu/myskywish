@@ -40,25 +40,59 @@ At sunset, a little boat crosses the reflection of the entire Shanghai skyline.
 
 ---
 
-## 从一份地图到一座会呼吸的城市
+## 从地图到城市 · How a city comes to life
 
-[English · Architecture, setup and licensing](README.en.md#inside-the-renderer)
+MySkyWish 使用 Next.js App Router、React 和 TypeScript。Three.js、React Three Fiber 和 MapLibre GL JS 负责呈现地球、地图和城市。想从一艘船读懂这套系统，可以先看看[南京画舫](src/components/city3d/nanjing/boats.tsx)。
 
-网站使用 Next.js App Router、React 和 TypeScript。地球与城市视图结合 Three.js、React Three Fiber 和 MapLibre GL JS。想从源码里找一艘船，可以从[南京画舫](src/components/city3d/nanjing/boats.tsx)开始。
+MySkyWish uses the Next.js App Router, React and TypeScript. Three.js, React Three Fiber and MapLibre GL JS render the globe, maps and city scenes. For a small piece of the world you can explore in code, start with a [painted boat on the Qinhuai River](src/components/city3d/nanjing/boats.tsx).
 
-| 阶段 | 实现与入口 |
-| --- | --- |
-| 取景 | [城市目录](src/lib/city3d-catalog.json)给出 234 个中心点、地形采样和地标。进入场景时，[开场构图](src/components/city3d/opening-composition.ts)决定镜头如何取景。 |
-| 数据打包 | [C3D1](scripts/pack-city-maps.ts)分离路径长度、坐标和建筑属性后压缩。[DEM1](src/lib/city-terrain-codec.ts)用相邻采样预测高度，按 16 位可逆残差重建地形。[纹理解码](src/lib/city-texture-codec.ts)还原 RGBA8 像素。 |
-| 城市几何 | [几何 Worker](src/components/city3d/city-geometry.worker.ts)分批传回路径、建筑缓冲区与地形。支持 OffscreenCanvas 的环境还可在 Worker 中绘制地表，使用可转移对象交给主线程。 |
-| 建筑与光 | [王子街立面](src/components/city3d/landmarks/princes-street.ts)、[秦淮河岸](src/components/city3d/nanjing/waterfront.ts)、[黄浦江倒影](src/components/city3d/huangpu-reflection.tsx)各自处理地域细节。[天空](src/components/city3d/city-sky.ts)和[窗玻璃](src/components/city3d/window-glass.ts)独立着色。 |
-| 动态与负载 | [航线与行程](src/components/city3d/living/itineraries.ts)控制场景的活动范围。[移动端分辨率](src/components/city3d/mobile-resolution.ts)和 [2D 浮城](src/components/globe/floating-city.ts)照顾不同设备。 |
-| 资源缓存 | [城市缓存](src/lib/city-cache.ts)只收录带版本的公开资源包，预算为 24 MiB，单个文件上限 4 MiB。地图、地形、纹理分别更新，减少重复下载。 |
-| 愿望和回应 | [服务端](src/lib/server/)按环境选择本地演示或 Supabase。[数据库迁移](supabase/migrations/)定义正式数据结构，通知、审核和发布由服务端处理。 |
+### 01　取景 · Framing the city
 
-### 本地运行
+[城市目录](src/lib/city3d-catalog.json)记录了 234 座城市的中心坐标、地形采样网格和地标。[开场构图](src/components/city3d/opening-composition.ts)决定了进入每座城市时，镜头对准哪里。
+
+The [city catalog](src/lib/city3d-catalog.json) defines the center, terrain sampling grid and landmarks for each of the 234 cities. The [opening camera composition](src/components/city3d/opening-composition.ts) determines what you see when you arrive.
+
+### 02　地图与地形 · Maps and terrain
+
+[C3D1](scripts/pack-city-maps.ts) 将路径长度、坐标和建筑属性分开存放，再一起压缩。[DEM1](src/lib/city-terrain-codec.ts) 根据相邻采样点预测高度，用 16 位差值无损还原地形。[纹理编码](src/lib/city-texture-codec.ts)将像素按窄条排列以便压缩，解码后恢复原始 RGBA8 数据。
+
+[C3D1](scripts/pack-city-maps.ts) groups path lengths, coordinates and building attributes separately before compression. [DEM1](src/lib/city-terrain-codec.ts) predicts elevation from neighboring samples and stores 16-bit differences to reconstruct the terrain exactly. The [texture codec](src/lib/city-texture-codec.ts) arranges pixels in narrow strips for compression and restores the original RGBA8 data on decode.
+
+### 03　几何生成 · Building geometry
+
+[几何 Worker](src/components/city3d/city-geometry.worker.ts) 分批把路径、建筑和地形数据移交给主线程。浏览器支持 `OffscreenCanvas` 时，Worker 还会绘制地表，再把位图传回主线程。
+
+The [geometry worker](src/components/city3d/city-geometry.worker.ts) transfers buffers for paths, buildings and terrain to the main thread in batches. On browsers that support `OffscreenCanvas`, the worker also paints the ground and transfers the resulting bitmaps.
+
+### 04　建筑与光影 · Architecture and light
+
+从[爱丁堡王子街的立面](src/components/city3d/landmarks/princes-street.ts)、[南京秦淮河岸](src/components/city3d/nanjing/waterfront.ts)到[上海黄浦江的倒影](src/components/city3d/huangpu-reflection.tsx)，每处街景都有独立的实现。[天空](src/components/city3d/city-sky.ts)和[窗玻璃](src/components/city3d/window-glass.ts)分别着色。
+
+Explore the code behind [the façades of Princes Street in Edinburgh](src/components/city3d/landmarks/princes-street.ts), [Nanjing’s Qinhuai waterfront](src/components/city3d/nanjing/waterfront.ts) and [the reflections on Shanghai’s Huangpu River](src/components/city3d/huangpu-reflection.tsx). The [sky](src/components/city3d/city-sky.ts) and [window glass](src/components/city3d/window-glass.ts) use separate shading logic.
+
+### 05　动态与设备适配 · Motion and device support
+
+[场景路线](src/components/city3d/living/itineraries.ts)控制动态物体的活动范围。项目还提供[移动端分辨率调节](src/components/city3d/mobile-resolution.ts)和 [2D 浮城渲染器](src/components/globe/floating-city.ts)，适配不同设备。
+
+[Scene routes](src/components/city3d/living/itineraries.ts) define where moving objects travel. The project adapts to different devices with [mobile resolution controls](src/components/city3d/mobile-resolution.ts) and a [2D floating city renderer](src/components/globe/floating-city.ts).
+
+### 06　资源缓存 · Asset caching
+
+[城市缓存](src/lib/city-cache.ts)只保存带版本号的公开资源包，总预算为 24 MiB，单个文件上限为 4 MiB。地图、地形和纹理分别更新，减少重复下载。
+
+The [city cache](src/lib/city-cache.ts) stores only versioned public assets, with a 24 MiB budget and a 4 MiB limit per file. Maps, terrain and textures update independently to avoid redundant downloads.
+
+### 07　愿望与回应 · Wishes and replies
+
+[服务端](src/lib/server/)根据运行模式使用本地 SQLite 或 Supabase，处理发布、回应、通知和审核。[数据库迁移](supabase/migrations/)定义正式环境的数据结构。
+
+The [server](src/lib/server/) uses local SQLite in demo mode and Supabase in live mode. It handles publishing, replies, notifications and moderation. [Database migrations](supabase/migrations/) define the production schema.
+
+## 本地运行 · Run locally
 
 使用 Node.js 24 和 npm。仓库包含地图和美术素材，首次克隆需要一些时间。
+
+Use Node.js 24 and npm. The initial clone includes map data and artwork, so it may take a while.
 
 ```sh
 git clone --depth 1 https://github.com/BryceYuuu/myskywish.git
@@ -68,9 +102,15 @@ cp .env.example .env.local
 npm run dev -- --port 3002
 ```
 
-打开 [本地首页](http://127.0.0.1:3002) 或 [南京](http://127.0.0.1:3002/city-3d/cn-nanjing)。默认演示模式使用本机 SQLite，数据位于 `.data/demo.sqlite`。本地体验无需云服务密钥。在线底图和部分地形图层需要联网。
+打开[本地首页](http://127.0.0.1:3002)或直接进入[南京](http://127.0.0.1:3002/city-3d/cn-nanjing)。演示模式将数据保存在 `.data/demo.sqlite`，无需云服务密钥。在线底图和部分地形图层需要联网。
 
-### 构建与验证
+Open the [local homepage](http://127.0.0.1:3002) or go straight to [Nanjing](http://127.0.0.1:3002/city-3d/cn-nanjing). Demo mode stores data in `.data/demo.sqlite` and requires no cloud credentials. Online basemaps and some terrain layers need an internet connection.
+
+## 构建与验证 · Build and test
+
+先停止开发服务器，腾出 3002 端口。以下命令依次检查类型、运行测试、生成城市报告、构建并启动应用。
+
+Stop the development server to free port 3002. These commands check types, run tests, generate the city report, build the app and start it.
 
 ```sh
 npm run typecheck
@@ -80,9 +120,15 @@ npm run build
 npm start -- --port 3002
 ```
 
-构建前会自动打包地图、地形、纹理和几何 Worker。生成目录 `public/assets/city3d/packed/` 已从 Git 排除。设置 `SKIP_BUILD_CACHE=1` 可以关闭 Turbopack 的构建磁盘缓存。
+构建前会自动打包地图、地形、纹理和几何 Worker。Git 会忽略生成目录 `public/assets/city3d/packed/`。设置 `SKIP_BUILD_CACHE=1` 可关闭 Turbopack 的构建磁盘缓存。
 
-要区分首次进入和城市切换耗时，进入城市后在浏览器控制台执行以下代码。记录来自[当前页面的 User Timing](src/lib/city-performance.ts)，包含重试和失败状态。
+The prebuild step packs maps, terrain, textures and the geometry worker. Git ignores the generated files in `public/assets/city3d/packed/`. Set `SKIP_BUILD_CACHE=1` to disable Turbopack’s on-disk build cache.
+
+### 查看加载耗时 · Inspect load times
+
+进入一座城市，再切换到另一座城市。在浏览器控制台运行以下代码，比较首次进入和切换的耗时，查看重试与失败记录。数据来自[当前页面的 User Timing](src/lib/city-performance.ts)。
+
+Enter a city, then switch to another. Run this snippet in the browser console to compare initial and subsequent load times and check for retries or failures. It reads [User Timing entries for the current page](src/lib/city-performance.ts).
 
 ```js
 console.table(performance.getEntriesByType('measure')
@@ -90,19 +136,35 @@ console.table(performance.getEntriesByType('measure')
   .map(entry => entry.detail))
 ```
 
-### 自行部署
+## 自行部署 · Self-hosting
 
-请在自己的环境中配置 [环境变量](.env.example)，正式模式使用 `APP_MODE=live`、独立的 Supabase 项目及 HTTPS 来源地址。按顺序运行数据库迁移，用 `npm run setup:check` 检查配置。邮件、验证码和机器审核需另行接入。请勿把密钥、真实用户数据、日志或数据库快照提交到 Git。
+### 正式环境 · Live configuration
 
-默认从同源请求城市资源。若启用自有 CDN，请先替换 [构建配置](next.config.ts)、[客户端白名单](src/lib/city-cdn.ts)、[检查脚本](scripts/check-city-cdn.mjs)及相关测试中的示例域名，核对 CORS 和文件版本。
+参照[环境变量模板](.env.example)设置 `APP_MODE=live`，配置自己的 Supabase 项目和 HTTPS 站点地址。按顺序应用[数据库迁移](supabase/migrations/)，再运行 `npm run setup:check` 检查配置。邮件、验证码和机器审核需要单独接入。
 
-## 作者与许可
+Use the [environment template](.env.example) to set `APP_MODE=live`, connect your own Supabase project and specify your HTTPS origin. Apply the [database migrations](supabase/migrations/) in order, then run `npm run setup:check`. Configure email, verification challenges and automated moderation separately.
 
-**[Bryce Yu](https://github.com/BryceYuuu)**　·　[灵感星球官网](https://myskywish.com/)
+请勿将密钥、真实用户数据、日志或数据库快照提交到 Git。
 
-原创程序代码采用 [GNU AGPL-3.0-only](LICENSE)。如果你修改程序并作为网络服务提供给用户，请在界面显著位置向这些用户免费提供运行版本的对应源码。公开版本的导航栏有 GitHub 入口，构建时通过 `NEXT_PUBLIC_SOURCE_URL` 指向你实际部署版本的源码。
+Keep credentials, real user data, logs and database snapshots out of Git.
 
-地图、字体、音频、美术、影片和品牌分别适用[素材与第三方说明](THIRD_PARTY.md)。欢迎通过 Issue 或 Pull Request 分享改进，请先移除个人信息和凭据。
+### 城市资源分发 · City asset delivery
+
+城市资源默认从同源加载。启用自有 CDN 前，请替换[构建配置](next.config.ts)、[客户端白名单](src/lib/city-cdn.ts)、[检查脚本](scripts/check-city-cdn.mjs)和相关测试中的示例域名，并核对 CORS 和文件版本。
+
+City assets load from the same origin by default. Before enabling your own CDN, replace the example domains in the [build configuration](next.config.ts), [client allowlist](src/lib/city-cdn.ts), [verification script](scripts/check-city-cdn.mjs) and related tests. Verify CORS headers and file versions.
+
+## 作者与许可 · Author and license
+
+**[Bryce Yu](https://github.com/BryceYuuu)**　·　[灵感星球官网 · Play MySkyWish](https://myskywish.com/)
+
+原创程序代码采用 [GNU AGPL-3.0-only](LICENSE)。如果你修改程序并作为网络服务提供给用户，请在界面显著位置向这些用户免费提供运行版本的对应源码。构建时设置 `NEXT_PUBLIC_SOURCE_URL`，让导航栏的 GitHub 入口指向实际部署版本的源码。
+
+Original code is released under [GNU AGPL-3.0-only](LICENSE). If you run a modified version as a network service, prominently offer its users the corresponding source at no charge. Set `NEXT_PUBLIC_SOURCE_URL` at build time so the GitHub link in the navigation points to the source for your deployed version.
+
+地图、字体、音频、美术、影片和品牌分别适用[素材与第三方说明](THIRD_PARTY.md)。欢迎提交 Issue 或 Pull Request，请先移除个人信息和凭据。
+
+Maps, fonts, audio, artwork, the film and branding have [separate terms](THIRD_PARTY.md). Issues and pull requests are welcome. Please remove personal information and credentials before submitting.
 
 ---
 
