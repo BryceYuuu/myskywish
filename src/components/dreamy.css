@@ -1,0 +1,11 @@
+/* Native globe pixels occlude this distant sky, so no stars wash across its surface. */
+.ambient-atmosphere{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict;isolation:isolate;opacity:.92;transition:opacity 700ms ease;mix-blend-mode:normal;background:radial-gradient(ellipse at 82% 16%,#15203030,transparent 56%),radial-gradient(ellipse at 14% 84%,#21233220,transparent 48%)}
+.ambient-atmosphere canvas{display:block;width:100%;height:100%;pointer-events:none}
+.ambient-atmosphere[data-suspended=true]{opacity:.08}
+.ambient-atmosphere[data-context=journey]{opacity:0}
+.home-scene{isolation:auto}
+.page-shell{position:relative;z-index:3}
+body:has(.page-shell) .ambient-atmosphere{opacity:.6;mix-blend-mode:normal;background:none}
+body:has(.page-shell) .ambient-atmosphere[data-suspended=true]{opacity:.2}
+@media(prefers-reduced-motion:reduce){.ambient-atmosphere{transition:none}}
+html[data-reduced-motion=true] .ambient-atmosphere{transition:none}

@@ -1,0 +1,80 @@
+.city-directory-search {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 15px;
+  min-height:43px;
+  width:min(100%, 264px);
+  color:#b9bed1;
+  border:1px solid rgb(210 217 252 / 17%);
+  background:rgb(11 17 32 / 42%);
+  border-radius:23px;
+}
+.city-directory-search:focus-within { border-color:#f7cd8e; }
+.city-directory-search input {
+  min-width:0;
+  width:100%;
+  height:41px;
+  background:none;
+  border:0;
+  outline:0;
+  padding:0;
+  color:var(--ink-1);
+  font:inherit;
+  font-size:14px;
+}
+.city-directory-search input::placeholder { color:#adb3c6; }
+.city-continents {
+  display:flex;
+  flex-wrap:wrap;
+  gap:0 clamp(20px,3vw,44px);
+  margin:22px 0 24px;
+  border-bottom:1px solid rgb(211 218 255 / 14%);
+}
+.city-continents button {
+  position:relative;
+  border:0;
+  padding:11px 1px 15px;
+  min-height:44px;
+  display:inline-flex;
+  align-items:baseline;
+  gap:8px;
+  background:none;
+  color:#b8bdd0;
+  font:inherit;
+  font-size:15px;
+  font-weight:500;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.city-continents button span { font-size:12px; font-weight:400; font-variant-numeric:tabular-nums; opacity:.78; }
+.city-continents button:hover { color:white; }
+.city-continents button[aria-pressed=true] { color:#ffdb9e; }
+.city-continents button[aria-pressed=true]::after {
+  content:'';
+  position:absolute;
+  inset:auto 0 -1px;
+  height:2px;
+  border-radius:2px;
+  background:#ffd598;
+  box-shadow:0 -2px 12px #ffd19040;
+}
+.city-directory-empty { color:var(--ink-2); text-align:center; padding:42px 0; }
+.christmas-drawer-panel .city-directory-search { margin-top:12px; width:100%; }
+.christmas-drawer-panel .city-continents { margin:10px 0 16px; gap:0 20px; }
+@media(max-width:800px) {
+  .city-continents button span { display:none; }
+  .city-continents, .christmas-drawer-panel .city-continents { justify-content:space-between; gap:0 9px; }
+}
+@media(max-width:600px) {
+  .city-directory-search { width:100%; }
+  .city-directory-search input { font-size:16px; }
+  .city-continents { margin:10px 0 16px; }
+  .city-continents button { font-size:13px; padding:10px 0 12px; }
+  .city-continents:lang(en), .city-continents:lang(ja) { display:grid; grid-template-columns:repeat(3,1fr); gap:0 8px; }
+  .city-continents:lang(en) button, .city-continents:lang(ja) button { justify-content:center; font-size:12px; white-space:normal; }
+}
+@media(max-width:359px) {
+  .city-continents { display:grid; grid-template-columns:repeat(3,1fr); }
+  .city-continents button { justify-content:center; }
+}

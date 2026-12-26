@@ -1,0 +1,59 @@
+.noel-link {
+  display: inline-flex; align-items: center; gap: 6px; pointer-events: auto; min-height: 30px;
+  background: none; border: 0; color: inherit; padding: 0; letter-spacing: .05em;
+  font-size: 12px; font-weight: 500; line-height: 1.4; text-shadow: inherit; cursor: pointer;
+}
+.noel-link svg:last-child { transition: transform .2s; }
+.noel-link:hover svg:last-child { transform: translateX(2px); }
+.city3d-caption p:has(.noel-link), .sky-caption p:has(.noel-link) { margin: 3px 0 -5px; }
+html[data-quiet=true] .noel-link, .city3d-frame[data-idle=true] .noel-link, .city3d-frame[data-quiet=true] .noel-link { pointer-events: none; }
+.modal-backdrop.noel-veil {
+  z-index: 140; padding: 16px; align-items: center; cursor: default;
+  background: rgb(5 11 31 / .5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.noel-veil .modal-panel.noel-card {
+  --gold-ink: #f4d6a5; --paper: #fff6e9;
+  width: min(100%, 500px); padding: 22px clamp(20px, 5vw, 36px) 20px;
+  border-radius: 26px; color: var(--paper); border: 1px solid #ffefce35;
+  max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain;
+  box-shadow: 0 24px 84px #01061b59;
+  background: radial-gradient(ellipse at 92% 0, #85444940, transparent 61%),
+    radial-gradient(ellipse at 0 75%, #394e7d40, transparent 72%), #141b31;
+  user-select: text; text-align: left;
+}
+.noel-card .modal-top { padding: 0; margin: 0; display: flex; justify-content: space-between; align-items: center; }
+.noel-card .modal-top .eyebrow { display: inline-flex; gap: 8px; align-items: center; color: var(--gold-ink); font-size: 13px; letter-spacing: .09em; text-transform: none; }
+.noel-card .modal-top .icon-button { color: #efeaf3; margin-right: -10px; background: none; }
+.noel-place { display: flex; align-items: center; gap: 9px; margin-top: 24px; color: #d1ccdc; font-size: 12px; }
+.noel-place span { color: var(--paper); font-size: 15px; letter-spacing: .055em; }
+.noel-place i { width: 3px; height: 3px; border-radius: 50%; background: var(--gold-ink); }
+.noel-message { display: grid; align-items: center; min-height: 154px; padding-block: 20px 28px; }
+.noel-card .noel-message p { color: var(--paper); margin: 0; font: 450 clamp(20px,4.8vw,25px)/1.72 var(--font-title,serif); text-wrap: pretty; overflow-wrap: anywhere; }
+.noel-message p:lang(ar), .noel-message p:lang(dv) { letter-spacing: normal; }
+.noel-langs, .noel-pages { display: flex; gap: 8px; align-items: center; }
+.noel-langs { flex-wrap: wrap; }
+.noel-langs button, .noel-langs label, .noel-pages button {
+  cursor: pointer; border-radius: 12px; color: #ded9ec; border: 1px solid #d2dbff2e;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: #b8c5e208; min-height: 40px; padding: 8px 12px; line-height: 1.5; font-size: 12px;
+}
+.noel-langs button[aria-pressed=true], .noel-langs label[data-active=true] { background: #fae2be; color: #382d39; border-color: transparent; }
+.noel-langs label { position: relative; }
+.noel-langs select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.noel-langs label:focus-within, .noel-card button:focus-visible, .noel-link:focus-visible { outline: 2px solid #ffe7a8; outline-offset: 3px; }
+.noel-pages { justify-content: space-between; margin-top: 24px; padding-top: 16px; border-top: 1px solid #e7d9cb25; }
+.noel-pages button { padding: 0; width: 44px; height: 44px; border-radius: 50%; color: var(--gold-ink); }
+.noel-pages button:hover, .noel-langs button[aria-pressed=false]:hover, .noel-langs label[data-active=false]:hover { background: #fff1d817; }
+.noel-pages span { font: 500 13px/1.5 system-ui; color: #f2dfce; font-variant-numeric: tabular-nums; }
+.noel-pages i { padding: 0 6px; opacity: .5; font-style: normal; }
+@media (max-width: 480px) {
+  .noel-veil .modal-panel.noel-card { padding: 14px 20px; border-radius: 22px; }
+  .noel-place { margin-top: 14px; }
+  .noel-message { min-height: 130px; }
+  .noel-pages { margin-top: 18px; }
+  .noel-langs button, .noel-langs label { padding-inline: 9px; }
+}
+@media (max-height: 540px) {
+  .noel-place, .noel-pages { margin-top: 5px; }
+  .noel-message { min-height: 80px; padding-block: 12px; }
+}

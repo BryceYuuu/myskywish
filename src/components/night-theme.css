@@ -1,0 +1,93 @@
+/* 灯夜 · design tokens. Global since P2. */
+:root, .night-theme {
+  /* Night */
+  --night-0: #05070f;
+  --night-1: #070b18;
+  --night-2: #0d1328;
+  --night-3: #141b3a;
+  --night-4: #222a52;
+  /* Light – reserved for lanterns and the primary action */
+  --flame: #ffc872;
+  --flame-hot: #ffe2a8;
+  --flame-deep: #e58a3c;
+  /* Paper */
+  --paper: #f3e3c3;
+  --paper-deep: #e4cfa6;
+  --paper-ink: #3a2b1d;
+  --paper-muted: #8a7458;
+  /* Moonlight – secondary accents, links, focus */
+  --moon: #b9c7ff;
+  --moon-dim: #7e8bc2;
+  /* Text on night */
+  --ink-1: #f4efe6;
+  --ink-2: #c7c2d6;
+  --ink-3: #8b88a3;
+  --hairline: rgb(214 220 255 / .12);
+  --hairline-strong: rgb(214 220 255 / .22);
+
+  /* Type */
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Microsoft YaHei", sans-serif;
+  --font-title: "Noto Serif SC", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "Hiragino Mincho ProN", serif;
+  --font-letter: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", var(--font-title);
+
+  /* Shape */
+  --radius-s: 10px;
+  --radius-m: 16px;
+  --radius-l: 24px;
+  --radius-pill: 999px;
+
+  /* Materials */
+  --glass-bg: linear-gradient(160deg, rgb(38 46 88 / .52), rgb(14 19 42 / .62));
+  --glass-border: inset 0 0 0 1px rgb(214 220 255 / .12), inset 0 1px 0 rgb(255 255 255 / .08);
+  --glass-shadow: 0 24px 60px -24px rgb(0 0 0 / .7);
+  --glass-blur: blur(22px) saturate(1.3);
+  --paper-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .14  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --paper-fibers: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .38  0 0 0 0 .2  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  --flame-glow: 0 0 0 1px rgb(255 214 150 / .5) inset, 0 10px 34px -6px rgb(255 170 80 / .55), 0 0 60px -10px rgb(255 190 110 / .5);
+
+  /* Motion */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+  --ease-drift: cubic-bezier(.45, 0, .25, 1);
+  --dur-micro: 160ms;
+  --dur-move: 420ms;
+  --dur-ritual: 1600ms;
+
+  color-scheme: dark;
+}
+.night-theme { color: var(--ink-1); font-family: var(--font-ui); }
+
+/* Reusable material classes */
+.m-glass {
+  background: var(--glass-bg);
+  box-shadow: var(--glass-border), var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-l);
+}
+.m-paper {
+  color: var(--paper-ink);
+  background: var(--paper-fibers), var(--paper-grain), radial-gradient(120% 90% at 30% 10%, #fbf0d8, var(--paper) 55%, var(--paper-deep));
+  box-shadow: 0 1px 0 rgb(255 255 255 / .6) inset, 0 30px 70px -30px rgb(0 0 0 / .8), 0 0 80px -30px rgb(255 190 110 / .35);
+  border-radius: var(--radius-m);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 22px; border-radius: var(--radius-pill); border: 0;
+  font: 500 15px/1 var(--font-ui); letter-spacing: .04em; cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-move) var(--ease-out), background var(--dur-move) var(--ease-out), color var(--dur-micro);
+}
+.btn:active { transform: scale(.97); }
+.btn:focus-visible { outline: 2px solid var(--moon); outline-offset: 3px; }
+.btn-flame { color: #3b2410; background: radial-gradient(120% 160% at 50% 0%, var(--flame-hot), var(--flame) 45%, var(--flame-deep)); box-shadow: var(--flame-glow); }
+.btn-flame:hover { box-shadow: 0 0 0 1px rgb(255 224 170 / .7) inset, 0 12px 40px -6px rgb(255 170 80 / .75), 0 0 90px -10px rgb(255 190 110 / .7); }
+.btn-glass { color: var(--ink-1); background: rgb(160 172 255 / .08); box-shadow: inset 0 0 0 1px var(--hairline-strong); backdrop-filter: blur(12px); }
+.btn-glass:hover { background: rgb(160 172 255 / .16); }
+.btn-ghost { color: var(--ink-2); background: transparent; }
+.btn-ghost:hover { color: var(--ink-1); background: rgb(160 172 255 / .07); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-move: 1ms; --dur-ritual: 1ms; }
+}

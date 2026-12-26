@@ -1,0 +1,7 @@
+{
+  "generator": "scripts/generate-night-lights.ts",
+  "note": "Artistic night lights derived from Natural Earth populated places (public domain) in public/assets/map/cities, masked by earth-land-mask.png. Not satellite imagery.",
+  "cities": 7332,
+  "width": 2048,
+  "height": 1024
+}

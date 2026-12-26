@@ -1,0 +1,65 @@
+/* 灯夜 · optical rack-focus & frost-moonlight aperture dissolve into the 2D city scene (no cloud cutouts). */
+.city-arrival {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(68% 54% at 50% 60%, rgb(255 186 112 / .1), transparent 68%),
+    linear-gradient(180deg, #070b18, #0f1630 56%, #1c1f3c);
+  animation: city-arrival-in 320ms var(--ease-out) both;
+}
+.city-arrival-art {
+  position: absolute;
+  inset: -2%;
+  background: var(--arrival-image) center / cover no-repeat;
+  filter: blur(8px) brightness(.8) saturate(.94);
+  transform: scale(1.03);
+  transition: filter 380ms var(--ease-out), transform 380ms var(--ease-out), opacity 380ms var(--ease-out);
+  animation: city-arrival-settle 3.2s var(--ease-out) forwards;
+}
+.city-arrival-veil {
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(56% 52% at 50% 48%, transparent 22%, rgb(8 16 32 / .34) 74%, rgb(6 11 22 / .66) 100%),
+    radial-gradient(46% 36% at 50% 56%, rgb(255 218 156 / .1), transparent 70%),
+    radial-gradient(62% 48% at 50% 34%, rgb(192 224 255 / .08), transparent 72%);
+  transition: opacity 380ms var(--ease-out), transform 400ms var(--ease-out);
+}
+.city-arrival-iris {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(76vmin, 620px);
+  height: min(76vmin, 620px);
+  transform: translate(-50%, -50%) scale(.94);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 1px rgb(236 246 255 / .14),
+    0 0 64px 10px rgb(255 214 146 / .09);
+  opacity: .38;
+  transition: transform 400ms var(--ease-out), opacity 340ms var(--ease-out);
+}
+/* Opened straight at the city (from its 3D view or a link): already there on the first frame. */
+.city-arrival[data-instant=true]:not([data-leaving=true]) { animation: none; }
+.city-arrival[data-leaving=true] { animation: city-arrival-out 380ms var(--ease-out) forwards; }
+.city-arrival[data-leaving=true] .city-arrival-art {
+  animation: none;
+  filter: blur(0px) brightness(1) saturate(1);
+  transform: scale(1);
+}
+.city-arrival[data-leaving=true] .city-arrival-veil {
+  opacity: 0;
+  transform: scale(1.14);
+}
+.city-arrival[data-leaving=true] .city-arrival-iris {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.28);
+}
+@keyframes city-arrival-in { from { opacity: 0; } }
+@keyframes city-arrival-out { to { opacity: 0; } }
+@keyframes city-arrival-settle { to { transform: scale(1.015); filter: blur(6px) brightness(.84) saturate(.96); } }
+.city-arrival[data-still=true], .city-arrival[data-still=true] * { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .city-arrival, .city-arrival * { animation: none !important; transition: none !important; } }

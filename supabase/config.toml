@@ -1,0 +1,42 @@
+# Local Supabase configuration. Hosted project settings must be configured separately in its dashboard.
+project_id = "myskywish-local"
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+[studio]
+enabled = true
+port = 54323
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3002"
+enable_signup = true
+enable_anonymous_sign_ins = true
+enable_manual_linking = true
+enable_refresh_token_rotation = true
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+double_confirm_changes = true
+max_frequency = "1m"
+otp_length = 8
+otp_expiry = 600
+[auth.email.template.magic_link]
+subject = "灵感星球 · MySkyWish verification code"
+content_path = "./supabase/templates/identity-otp.html"
+[auth.email.template.email_change]
+subject = "灵感星球 · MySkyWish verification code"
+content_path = "./supabase/templates/identity-otp.html"
+[auth.rate_limit]
+anonymous_users = 12
+email_sent = 30
+token_verifications = 30
+sign_in_sign_ups = 30
+# CAPTCHA is mandatory on hosted Auth. Configure Turnstile with the same secret as TURNSTILE_SECRET_KEY.
+# Do not expose private in api.schemas; it contains all ownership, review and delivery state.

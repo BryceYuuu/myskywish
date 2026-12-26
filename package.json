@@ -1,0 +1,68 @@
+{
+  "name": "inspiration-planet",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "prebuild": "tsx scripts/pack-city-maps.ts && tsx scripts/pack-city-terrain.ts && tsx scripts/pack-city-textures.ts && tsx scripts/pack-city-worker.ts",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "check:city-coverage": "tsx scripts/check-city-coverage.ts",
+    "check:live": "node --import tsx scripts/check-live.ts",
+    "report:city3d": "tsx scripts/city-progress.ts",
+    "build:city-thumbnails": "tsx scripts/build-city-thumbnails.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "test:db": "tsx --test tests/server-database.test.ts tests/server-community-database.test.ts",
+    "test:http": "tsx tests/server-http.ts",
+    "seed:demo": "tsx scripts/seed-demo.ts",
+    "test:community:http": "tsx tests/community-http.ts",
+    "test:journey": "tsx --test tests/server-journey-database.test.ts tests/server-journey-demo.test.ts && node --conditions=react-server --import tsx --test tests/server-journey-route.check.ts",
+    "setup:check": "node --conditions=react-server --import tsx scripts/check-services.ts"
+  },
+  "dependencies": {
+    "@fontsource/noto-serif-sc": "5.3.1",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.1",
+    "@react-three/postprocessing": "3.2.2",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.117.3",
+    "lucide-react": "1.55.0",
+    "maplibre-gl": "^6.13.0",
+    "motion": "14.1.0",
+    "next": "16.4.6",
+    "postprocessing": "6.39.5",
+    "qrcode-generator": "1.5.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "0.0.1",
+    "sharp": "0.35.5",
+    "three": "0.186.1",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.8",
+    "@playwright/test": "1.64.0",
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.183.0",
+    "esbuild": "0.28.2",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3"
+  },
+  "license": "AGPL-3.0-only",
+  "author": "Bryce Yu",
+  "homepage": "https://myskywish.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BryceYuuu/myskywish.git"
+  },
+  "description": "A globe of wishes, lanterns and 234 miniature cities."
+}

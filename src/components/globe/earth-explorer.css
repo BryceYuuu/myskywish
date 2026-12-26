@@ -1,0 +1,40 @@
+/* The map stays opaque underneath the city. Its visible contribution is 1-p,
+   without exposing the universe through two independently fading layers. */
+.continuous-earth{--map-chrome-opacity:clamp(0,calc(1 - var(--city-progress,0)*2),1);--sky-chrome-opacity:clamp(0,calc((var(--city-progress,0) - .65)/.35),1)}
+.geographic-map-shell{position:absolute;inset:0;z-index:2;background:transparent;opacity:1;transform:none;filter:none;transition:none}
+.geographic-map-shell[data-city-visible=true]{pointer-events:none}
+.geographic-map-shell[hidden]{display:none}
+/* One set of labels leaves before the other arrives; the camera and wishes
+   remain visible throughout the shared dissolve. */
+.continuous-earth .geographic-map>:is(.map-navigation,.map-discovery,.map-scale-actions,.map-projection,.map-projection-note,.map-overview-actions,.map-overview-search,.map-city-destination,.map-context,.map-offline-note,.map-hover-name,.map-loading,.map-asset-error,.map-local-attribution),
+.continuous-earth .geographic-map .maplibregl-control-container{opacity:var(--map-chrome-opacity);transition:none}
+.continuous-earth[data-map-chrome-hidden=true] .geographic-map>:is(.map-navigation,.map-discovery,.map-scale-actions,.map-projection,.map-projection-note,.map-overview-actions,.map-overview-search,.map-city-destination,.map-context,.map-offline-note,.map-hover-name,.map-loading,.map-asset-error,.map-local-attribution),
+.continuous-earth[data-map-chrome-hidden=true] .geographic-map .maplibregl-control-container{visibility:hidden;pointer-events:none}
+.continuous-earth .geographic-map :is(.maplibregl-canvas,.map-static){filter:blur(calc(var(--city-progress,0)*4px));transition:none}
+.earth-map-loading{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:#a0b0be;font-size:11px;letter-spacing:.08em;pointer-events:none;background:none}
+.city-transition-layer{position:absolute;inset:0;z-index:3;opacity:var(--city-progress,0);pointer-events:none;transform:none;filter:none;transition:none;isolation:isolate;will-change:opacity}
+.city-transition-layer:after{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(ellipse at 52% 45%,#b2cee315,transparent 63%),linear-gradient(140deg,#27445c29,transparent 60%);opacity:calc((1 - var(--city-progress,0))*.35)}
+.city-transition-layer[data-phase=visible]{pointer-events:auto}
+/* The shared camera provides the approach. Scaling this entire section also
+   scales the controls beyond the viewport and offsets landmark hit testing. */
+.city-transition-layer .city-sky{animation:none;transform:none}
+.city-transition-layer .sky-swarm,.city-transition-layer .sky-caption{transition:none}
+.city-transition-layer :is(.journey-navigation,.sky-caption,.panorama-bottom,.city-scene-note,.sky-destinations,.panorama-empty){opacity:var(--sky-chrome-opacity);transition:none}
+.city-transition-layer .panorama-bottom{left:auto;right:24px;bottom:51px;transform:none}
+.city-transition-layer .city-panorama[data-preview=true] .sky-caption{opacity:calc(var(--sky-chrome-opacity)*.43)}
+@media(max-width:767px){.city-transition-layer .panorama-bottom{right:14px;bottom:50px}.city-transition-layer .journey-back,.city-transition-layer .journey-exit{min-width:44px}}
+.continuous-earth[data-still=true] .city-transition-layer .city-sky,.continuous-earth[data-still=true] .city-transition-layer,html[data-reduced-motion=true] .city-transition-layer .city-sky,html[data-reduced-motion=true] .city-transition-layer,html[data-reduced-motion=true] .geographic-map-shell{transition:none;transform:none;filter:none}
+.continuous-earth[data-still=true] .geographic-map :is(.maplibregl-canvas,.map-static),html[data-reduced-motion=true] .continuous-earth .geographic-map :is(.maplibregl-canvas,.map-static){filter:none}
+html[data-reduced-motion=true] .city-transition-layer:after{display:none}
+html[data-reduced-motion=true] .city-transition-layer .sky-swarm,html[data-reduced-motion=true] .city-transition-layer .sky-caption{transition:none}
+@media(prefers-reduced-motion:reduce){.continuous-earth .geographic-map :is(.maplibregl-canvas,.map-static){filter:none}.city-transition-layer .city-sky,.city-transition-layer,.geographic-map-shell{transition:none;transform:none!important;filter:none!important}.city-transition-layer:after{display:none}.city-transition-layer .sky-swarm,.city-transition-layer .sky-caption{transition:none}}
+.earth-place-index{display:flex;gap:8px;align-items:center;z-index:9}
+.earth-zoom{display:flex;border:1px solid #e3cfaa1f;border-radius:9px;background:#0a111bc9;backdrop-filter:blur(12px)}
+.earth-zoom button{display:grid;place-items:center;width:42px;height:44px;border:0;background:transparent;color:#d1c3ab;cursor:pointer}.earth-zoom button+button{border-left:1px solid #e3cfaa18}.earth-zoom button:hover{background:#dcb77516}.earth-zoom button:disabled{opacity:.3}
+.earth-country-menu{width:300px!important;display:flex!important;flex-direction:column;padding:10px!important;max-height:min(430px,65vh)!important;overflow:hidden!important}
+.earth-country-search{display:flex;align-items:center;gap:8px;padding:0 8px 7px;color:#aeb5bd;border-bottom:1px solid #e5c79224}.earth-country-search input{background:transparent;border:0;min-width:0;min-height:44px;width:100%;font-size:13px;color:#f2eee8;outline-offset:0}
+.earth-country-results{overflow:auto;display:grid;grid-template-columns:1fr;max-height:340px;padding-top:4px;overscroll-behavior:contain}.earth-country-results button{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px!important;padding:8px 12px!important;text-align:left}.earth-country-results p{font-size:12px;color:#a7adb8;text-align:center;padding:12px}
+.earth-static-note{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:10px;color:#88929f;white-space:nowrap;pointer-events:none}
+
+@media(max-width:767px){.earth-place-index{gap:5px}.earth-zoom button{width:38px}.earth-country-menu{width:min(300px,88vw)!important}.earth-country-results{max-height:290px}.earth-static-note{font-size:8px;bottom:8px}}
+

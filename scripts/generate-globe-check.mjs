@@ -1,0 +1,18 @@
+const previewOrigin = new URL(process.env.APP_TEST_URL || 'http://127.0.0.1:3002').origin;
+import { chromium } from '@playwright/test';
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, deviceScaleFactor: 1 });
+page.on('pageerror', error => console.log('PAGE_ERROR', error.message));
+page.on('console', msg => { if (msg.type() === 'error') console.log('CONSOLE_ERROR', msg.text()); });
+await page.goto(`${previewOrigin}`, { waitUntil: 'networkidle' });
+await page.waitForTimeout(1800);
+console.log('GLOBE', await page.locator('[data-testid="globe"]').getAttribute('data-renderer'));
+console.log('CANVAS', await page.locator('canvas').count());
+await page.screenshot({ path: 'docs/screenshots/globe-desktop-1440.png', fullPage: false });
+await page.goto(`${previewOrigin}?webgl=off`, { waitUntil: 'networkidle' });
+await page.screenshot({ path: 'docs/screenshots/globe-fallback-1440.png', fullPage: false });
+await page.setViewportSize({ width: 390, height: 844 });
+await page.goto(`${previewOrigin}`, { waitUntil: 'networkidle' });
+await page.waitForTimeout(1200);
+await page.screenshot({ path: 'docs/screenshots/globe-mobile-390.png', fullPage: false });
+await browser.close();

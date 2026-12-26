@@ -1,0 +1,35 @@
+{
+  "verified": "2026-10-10",
+  "renderer": {
+    "name": "MapLibre GL JS",
+    "version": "6.13.0",
+    "license": "BSD-3-Clause",
+    "url": "https://github.com/maplibre/maplibre-gl-js",
+    "documentation": "https://maplibre.org/maplibre-gl-js/docs/"
+  },
+  "vectorBasemap": {
+    "provider": "OpenFreeMap",
+    "documentation": "https://openfreemap.org/quick_start/",
+    "style": "https://tiles.openfreemap.org/styles/dark",
+    "processing": "Runtime color adjustments for muted green land, deep blue water, warm roads and labels; geometry and place labels come from the provider.",
+    "data": "OpenStreetMap via OpenMapTiles",
+    "dataLicense": "Open Database License (ODbL)",
+    "dataLicenseUrl": "https://www.openstreetmap.org/copyright",
+    "attribution": "OpenFreeMap © OpenMapTiles Data from OpenStreetMap",
+    "requiresApiKey": false,
+    "availability": "Public network service; browser requests tiles, labels and glyphs from tiles.openfreemap.org. No guarantee of offline availability. Local Natural Earth navigation remains usable when unavailable."
+  },
+  "hillshade": {
+    "provider": "Mapzen Terrain Tiles, hosted on AWS Open Data",
+    "registry": "https://registry.opendata.aws/terrain-tiles/",
+    "tiles": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+    "encoding": "terrarium",
+    "tileSize": 256,
+    "maxzoom": 15,
+    "license": "Composite of multiple open elevation data sources; source-specific public-domain and attribution licenses apply. Not a blanket public-domain claim.",
+    "licenseAndAttributionUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "sourceDetails": "https://github.com/tilezen/joerd/blob/master/docs/data-sources.md",
+    "processing": "Optional client hillshade only, no terrain mesh or precision measurement. Loaded after the core vector map; failures do not block place selection. Map attribution links the provider's complete source credits.",
+    "requiresApiKey": false
+  }
+}

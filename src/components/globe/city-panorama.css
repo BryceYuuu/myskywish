@@ -1,0 +1,84 @@
+/* The background and lights are projected from one bounded world camera. */
+.city-panorama{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.city-panorama[data-dragging=true]{cursor:grabbing}
+.city-panorama:focus-visible{outline:1px solid var(--gold);outline-offset:-3px}
+.city-panorama .city-backdrop{background:none;filter:blur(var(--panorama-depth-blur,0px));transition:filter 200ms ease}
+.city-panorama-image{position:absolute;left:0;top:0;background-size:cover;background-position:center;transform-origin:0 0;will-change:transform}
+.city-panorama .city-shade{background:linear-gradient(180deg,rgba(3,9,16,.67),transparent 26%,transparent 69%,rgba(3,9,16,.55))}
+.city-panorama .sky-caption{top:93px;z-index:4;pointer-events:none;transition:opacity 180ms ease}
+.city-panorama .sky-caption>span{font-size:clamp(22px,2.3vw,34px);letter-spacing:.22em}
+.city-panorama .sky-caption p{font-size:11px;color:#e2e2df;letter-spacing:.1em;margin-top:10px}
+.city-panorama .sky-swarm{position:absolute;inset:0;z-index:2;pointer-events:none}
+.city-panorama .sky-flow .sky-lantern{left:0;top:0;width:56px;height:71.68px;min-width:0;min-height:0;transform-origin:50% 50%;opacity:0;transition:none;will-change:transform,opacity;contain:layout style;filter:none}
+.city-panorama .sky-flow .sky-lantern:is(:hover,:focus-visible,.is-selected){filter:none}
+.city-panorama .sky-flow .sky-lantern:before{content:none}
+.city-panorama .sky-flow .lantern-drift{animation-name:panorama-flight-sway}
+@keyframes panorama-flight-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.lantern-flow-next{border:1px solid var(--scenery-pill-border,rgba(255,244,220,.18));border-radius:999px;background:var(--scenery-pill-bg,rgba(10,18,32,.52));box-shadow:0 8px 26px rgba(3,8,18,.2),inset 0 1px 0 var(--scenery-pill-highlight,rgba(255,250,238,.14));backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);color:var(--scenery-pill-ink,#ece4d7);min-height:42px;padding:0 15px;display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:12px;pointer-events:auto;cursor:pointer;transition:background 220ms ease,color 220ms ease,transform 160ms ease}
+.lantern-flow-next:hover:not(:disabled){background:var(--scenery-pill-hover,rgba(255,244,220,.16));color:var(--scenery-pill-ink-strong,#fff)}
+.city-panorama .sky-lantern{pointer-events:auto;cursor:pointer;transition:opacity 160ms ease;z-index:2;filter:drop-shadow(0 0 14px rgba(225,152,70,.16))}
+.city-panorama .sky-lantern.is-selected{z-index:6;filter:drop-shadow(0 0 18px rgba(243,186,112,.42))}
+.city-panorama .lantern-drift{animation:panorama-lantern-drift var(--lamp-duration,8s) ease-in-out var(--lamp-delay,0s) infinite normal;transform-origin:50% 18%}
+.city-panorama .sky-lantern:hover .lantern-drift,.city-panorama .sky-lantern:focus-visible .lantern-drift{animation-play-state:paused}
+@keyframes panorama-lantern-drift{0%,100%{transform:translate(-2px,4px) rotate(-4deg)}25%{transform:translate(1px,-1px) rotate(-1deg)}50%{transform:translate(3px,-5px) rotate(4deg)}75%{transform:translate(0,0) rotate(1deg)}}
+.sky-cluster{position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;padding:0;border:0;border-radius:12px;background:none;pointer-events:auto;cursor:zoom-in;isolation:isolate}
+.cluster-paper{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:var(--cluster-opacity,.8);rotate:var(--cluster-tilt,0deg);filter:drop-shadow(0 0 17px rgba(249,181,91,.17));transition:filter 160ms ease,opacity 160ms ease;pointer-events:none}
+.cluster-paper .sky-paper-lantern{width:100%;height:100%}
+.cluster-count{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);padding:2px 5px;border-radius:6px;color:#e9d4b2;background:rgba(7,16,25,.14);font-size:10px;line-height:1.4;font-variant-numeric:tabular-nums;letter-spacing:.04em;text-shadow:0 1px 6px #07101c;opacity:.64;transition:opacity 160ms ease;pointer-events:none}
+.sky-cluster:hover .cluster-paper,.sky-cluster:focus-visible .cluster-paper{opacity:1;filter:drop-shadow(0 0 19px rgba(255,194,113,.4));animation-play-state:paused}
+.sky-cluster:hover .cluster-count,.sky-cluster:focus-visible .cluster-count{opacity:1;background:rgba(7,16,25,.55)}
+.panorama-dimmer{position:absolute;inset:0;z-index:3;background:radial-gradient(ellipse at 50% 48%,rgba(5,11,22,.28) 0%,rgba(3,8,16,.56) 100%);opacity:0;pointer-events:none;transition:opacity 260ms ease}
+.city-panorama[data-preview=true] .panorama-dimmer{opacity:1}
+.city-panorama[data-preview=true] .sky-caption{opacity:.43}
+.city-panorama[data-preview=true] .sky-swarm{z-index:4}
+.city-panorama[data-preview=true] .sky-lantern:not(.is-selected),.city-panorama[data-preview=true] .sky-cluster{opacity:.30}
+.city-panorama .sky-wish.panorama-glass{--wish-glow-border:rgba(255,222,168,.30);--wish-glow-aura:rgba(255,196,112,.14);position:absolute;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(580px,calc(100% - 72px));padding:30px 36px 22px;border:1px solid var(--wish-glow-border);border-radius:24px;background:linear-gradient(145deg,rgba(22,30,46,.62),rgba(12,18,30,.48));box-shadow:0 24px 80px rgba(2,6,14,.34),0 0 42px var(--wish-glow-aura),inset 0 1px 0 rgba(255,250,240,.16);backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);text-shadow:0 2px 14px rgba(0,0,0,.42);pointer-events:none;z-index:5;animation:panorama-preview-in 260ms cubic-bezier(.22,1,.36,1)}
+.city-panorama .sky-wish.panorama-glass[data-lantern-color=rose]{--wish-glow-border:rgba(248,196,208,.34);--wish-glow-aura:rgba(236,142,168,.16)}
+.city-panorama .sky-wish.panorama-glass[data-lantern-color=sage]{--wish-glow-border:rgba(196,232,206,.32);--wish-glow-aura:rgba(140,204,162,.15)}
+.city-panorama .sky-wish.panorama-glass[data-lantern-color=mist]{--wish-glow-border:rgba(194,222,248,.34);--wish-glow-aura:rgba(132,184,236,.16)}
+.city-panorama .sky-wish.panorama-glass[data-lantern-color=lilac]{--wish-glow-border:rgba(220,202,248,.34);--wish-glow-aura:rgba(176,148,236,.16)}
+.city-panorama .sky-wish.panorama-glass[data-lantern-color=christmas]{--wish-glow-border:rgba(246,198,142,.42);--wish-glow-aura:rgba(208,92,88,.24)}
+.city-panorama .panorama-glass>p{margin:0;color:#f7f2ea;font-size:clamp(16px,1.5vw,21px);line-height:1.88;text-align:left;max-height:min(34vh,260px);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.city-panorama .sky-wish-meta{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;line-height:1.6;color:#d9d7d2}
+.city-panorama .sky-wish-meta button{pointer-events:auto;min-height:44px;flex-shrink:0;color:#f8d8a6;font-size:12px;white-space:normal;max-width:50%;border:0;padding:0;background:transparent;display:flex;align-items:center;gap:5px;cursor:pointer;transition:color 180ms ease,transform 180ms ease}
+.city-panorama .sky-wish-meta button:hover{color:#fff0d4;transform:translateX(2px)}
+.panorama-preview-close{position:absolute;top:3px;right:3px;width:44px;height:44px;border:0;background:none;color:#d4d6d7;display:grid;place-items:center;pointer-events:auto}
+.panorama-bottom{position:absolute;z-index:6;bottom:29px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;max-width:calc(100% - 40px);pointer-events:none;transition:opacity 520ms ease}
+.panorama-hint{margin:0;font-size:11px;color:#e0ddd5;white-space:nowrap;text-shadow:0 2px 6px #000;letter-spacing:.05em}
+.panorama-controls{display:flex;align-items:center;padding:3px;gap:2px;border:1px solid var(--scenery-pill-border,rgba(255,244,220,.16));border-radius:999px;background:var(--scenery-pill-bg,rgba(10,18,32,.52));box-shadow:0 8px 28px rgba(3,8,18,.2),inset 0 1px 0 var(--scenery-pill-highlight,rgba(255,250,238,.14));backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);pointer-events:auto;transition:background 320ms ease,border-color 320ms ease}
+.panorama-controls button{border:0;border-radius:999px;background:transparent;color:var(--scenery-pill-ink,#ece4d7);width:38px;height:38px;display:grid;place-items:center;cursor:pointer;transition:background 180ms ease,color 180ms ease,transform 150ms ease}
+.panorama-controls button:hover:not(:disabled){background:var(--scenery-pill-hover,rgba(255,240,214,.12));color:var(--scenery-pill-ink-strong,#fff)}.panorama-controls button:active:not(:disabled){transform:scale(.94)}.panorama-controls button:disabled{opacity:.3;cursor:default}
+.city-panorama .city-scene-note{left:22px;bottom:24px;z-index:7;max-width:240px;cursor:auto;transition:opacity 520ms ease}
+.city-panorama .city-scene-note summary{width:40px;min-height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--scenery-pill-border,rgba(255,244,220,.14));background:var(--scenery-pill-bg,rgba(10,18,32,.46));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--scenery-pill-ink,#d6d6d2);font-size:10px;cursor:pointer;border-radius:999px;box-shadow:0 6px 20px rgba(3,8,18,.16),inset 0 1px 0 var(--scenery-pill-highlight,rgba(255,250,238,.12));transition:background 220ms ease,color 220ms ease}
+.city-panorama .city-scene-note summary:hover,.city-panorama .city-scene-note[open] summary{background:var(--scenery-pill-hover,rgba(255,244,220,.16));color:var(--scenery-pill-ink-strong,#fff0d5)}
+.city-panorama .city-scene-note summary:focus-visible{outline:2px solid #dcb775;outline-offset:3px}
+.city-panorama .city-scene-note p{font-size:12px;line-height:1.65;background:rgba(8,15,27,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:14px 16px;border:1px solid rgba(255,244,220,.16);border-radius:16px;box-shadow:0 16px 48px rgba(2,6,14,.36);user-select:text}
+.city-panorama .city-scene-note p span{display:block}
+.city-panorama .city-scene-note p span+span{margin-top:8px}
+.city-panorama[data-chrome-idle=true] .panorama-bottom,.city-panorama[data-chrome-idle=true] .city-scene-note:not([open]){opacity:.38}
+.city-panorama[data-chrome-idle=true] .panorama-bottom:hover,.city-panorama[data-chrome-idle=true] .panorama-bottom:focus-within,.city-panorama[data-chrome-idle=true] .city-scene-note:hover,.city-panorama[data-chrome-idle=true] .city-scene-note:focus-within{opacity:1}
+.panorama-empty{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);font-size:14px;line-height:1.8;max-width:80%;width:max-content;text-align:center;color:#f3e8d8;text-shadow:0 2px 18px #060b14;pointer-events:none}
+.city-panorama .sky-destinations{z-index:7}
+@keyframes panorama-preview-in{from{opacity:0;transform:translate(-50%,calc(-50% + 8px)) scale(.985)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@media(max-width:767px){
+ .city-panorama .sky-caption{top:86px}.city-panorama .sky-caption>span{font-size:23px}.city-panorama .sky-caption p{font-size:10px;margin-top:8px}
+ .city-panorama .sky-wish.panorama-glass{top:48%;width:calc(100% - 40px);padding:34px 22px 17px;border-radius:17px}
+ .city-panorama .panorama-glass>p{font-size:16px;line-height:1.85;max-height:32vh;-webkit-line-clamp:6}
+ .city-panorama .sky-wish-meta{font-size:10px;gap:10px;margin-top:14px}.city-panorama .sky-wish-meta button{font-size:11px;min-height:44px}
+ .panorama-bottom{bottom:50px;left:auto;right:14px;transform:none;flex-direction:column;gap:8px;align-items:flex-end;max-width:calc(100% - 28px)}
+ .panorama-hint{font-size:10px;white-space:normal;max-width:230px;text-align:right}
+ .city-panorama .city-scene-note{left:14px;bottom:9px;max-width:255px}.city-panorama .city-scene-note summary{font-size:10px}
+ .city-panorama .sky-destinations{top:145px}
+ .panorama-empty{font-size:13px}
+}
+@media(max-height:540px){.city-panorama .sky-caption{top:76px}.city-panorama .sky-caption p{display:none}.city-panorama .sky-wish.panorama-glass{padding:18px 24px;top:48%}.city-panorama .panorama-glass>p{font-size:14px;-webkit-line-clamp:3;max-height:24vh}.city-panorama .sky-wish-meta{margin-top:5px}.panorama-bottom{bottom:12px}.city-panorama .city-scene-note{bottom:12px}.panorama-hint{display:none}}
+.city-panorama[data-still=true] *{animation-play-state:paused!important;transition:none!important}
+html[data-reduced-motion=true] .city-panorama *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.city-panorama,.city-panorama *{animation:none!important;transition:none!important}}
+
+/* The name, its wish count and the 2D / 3D switch sit at the top left under the way back, clear of the
+   scene in the middle; the light buttons hold the top right (on a phone the name sits just under them). The 3D views use the same places (city-3d.css). */
+.lantern-sky.city-panorama .sky-caption{top:84px;left:clamp(24px,4.2vw,72px);transform:none;text-align:left;white-space:normal;width:auto;max-width:min(40%,460px)}
+.lantern-sky.city-panorama .sky-caption>span{display:block}
+@media(max-width:767px){.lantern-sky.city-panorama .sky-caption{top:122px;left:20px;max-width:calc(100% - 40px)}.lantern-sky.city-panorama .sky-caption>span{overflow-wrap:anywhere}}
+@media(max-height:540px) and (min-width:768px){.lantern-sky.city-panorama .sky-caption{top:76px;font-size:inherit}}

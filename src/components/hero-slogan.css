@@ -1,0 +1,137 @@
+/* Local OFL subset. Regenerate with scripts/subset-home-serif.py. */
+@font-face {
+  font-family: "SkyWish Serif";
+  src: url("./fonts/skywish-serif-400.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  unicode-range: U+4E0A,U+4E16,U+4EBA,U+4F60,U+5199,U+56DE,U+5728,U+5E94,U+60F3,U+610F,U+613F,U+653E,U+6CD5,U+706F,U+754C,U+7684,U+7EB8,U+7ED9,U+8BA9,U+FF0C;
+}
+html[lang=zh-CN] .hero-copy.hero-composition .hero-slogan,
+html[lang=zh-CN] .hero-tagline-line { font-family: "SkyWish Serif", "Noto Serif SC", var(--font-title); }
+/* 「亮起来」in Ma Shan Zheng (OFL, fonts/MaShanZheng-OFL.txt), cut down to just those three glyphs: 2 KB instead of 230 KB. */
+@font-face { font-family: "Ma Shan Zheng Hero"; src: url("./fonts/ma-shan-zheng-hero.woff2") format("woff2"); font-display: block; unicode-range: U+4EAE, U+8D77, U+6765; }
+/* Local typography and motion only; the map keeps its own camera geometry. */
+.home-scene .hero-copy.hero-composition { padding-top:clamp(126px,17svh,200px); }
+.hero-copy.hero-composition .hero-slogan { font-family:var(--font-title);font-size:clamp(44px,4.25vw,68px);font-weight:450;letter-spacing:-.025em;line-height:1.3;white-space:normal;margin:0 0 34px; }
+.hero-composition .hero-slogan-line { display:block;width:fit-content;max-width:100%;color:var(--ink-1);white-space:nowrap;background:none;-webkit-text-fill-color:currentColor;text-shadow:none;filter:none; }
+.hero-composition .hero-slogan-opening { font-weight:450;letter-spacing:.015em;animation:hero-word-arrive 1000ms cubic-bezier(.2,.65,.25,1) both; }
+.hero-composition .hero-slogan-ending { display:flex;align-items:baseline;gap:.17em;margin-top:.12em;animation:hero-word-arrive 1100ms cubic-bezier(.2,.65,.25,1) 110ms both; }
+.hero-composition .hero-slogan-context { color:var(--ink-2);font-size:.77em;font-weight:380;letter-spacing:.015em; }
+.hero-composition .hero-slogan-light { position:relative;display:inline-block;padding-bottom:.12em;font-size:1.2em;font-weight:560;letter-spacing:-.035em; }
+.hero-composition .hero-slogan-text { display:block;color:var(--paper);background:linear-gradient(105deg,#f3e3c3 8%,#ffd28e 28%,#fff4dc 40%,#f6d29a 54%,#f3e3c3 75%);background-size:260% 100%;background-position:100% 0;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:hero-light-pass 16s ease-in-out infinite; }
+.hero-composition .hero-slogan-orbit { position:absolute;left:3%;right:2%;bottom:.01em;height:1px;background:linear-gradient(90deg,#ffc87200,#ffc87299 40%,#ffe2a890 70%,#ffc87200);transform:rotate(-3deg);pointer-events:none; }
+.hero-composition .hero-slogan-orbit i { position:absolute;left:66%;top:-2px;width:5px;height:5px;border-radius:50%;background:#e9d7e7;box-shadow:0 0 14px 3px #d2b0d735;animation:hero-point-drift 8s ease-in-out infinite; }
+.hero-copy.hero-composition>p { margin-bottom:29px;line-height:1.95;font-size:13px;letter-spacing:.055em;color:var(--ink-2);animation:hero-word-arrive 1000ms cubic-bezier(.2,.65,.25,1) 190ms both; }
+.hero-composition .hero-actions { animation:hero-word-arrive 1000ms cubic-bezier(.2,.65,.25,1) 240ms both; }
+.hero-composition[data-motion=paused] .hero-slogan-opening,.hero-composition[data-motion=paused] .hero-slogan-ending,.hero-composition[data-motion=paused] .hero-slogan-text,.hero-composition[data-motion=paused] .hero-slogan-orbit i,.hero-composition[data-motion=paused]>p,.hero-composition[data-motion=paused] .hero-actions { animation-play-state:paused; }
+.hero-composition[data-motion=still] .hero-slogan-opening,.hero-composition[data-motion=still] .hero-slogan-ending,.hero-composition[data-motion=still] .hero-slogan-text,.hero-composition[data-motion=still] .hero-slogan-orbit i,.hero-composition[data-motion=still]>p,.hero-composition[data-motion=still] .hero-actions { animation:none; }
+@keyframes hero-word-arrive { from { opacity:0;transform:translateY(9px); } to { opacity:1;transform:translateY(0); } }
+@keyframes hero-light-pass { 0%,15%,100% { background-position:100% 0; } 55%,75% { background-position:0 0; } }
+@keyframes hero-point-drift { 0%,100% { transform:translate(0,0);opacity:.65; } 50% { transform:translate(10px,-2px);opacity:1; } }
+html[lang=en] .hero-copy.hero-composition .hero-slogan { font-size:clamp(43px,4.25vw,66px);line-height:1.2;letter-spacing:-.045em; }
+html[lang=en] .hero-composition .hero-slogan-opening { letter-spacing:-.035em; }
+html[lang=en] .hero-composition .hero-slogan-ending { gap:.18em;margin-top:.16em; }
+html[lang=en] .hero-composition .hero-slogan-context { font-size:.71em;letter-spacing:-.045em; }
+html[lang=en] .hero-composition .hero-slogan-light { font-size:1.03em;letter-spacing:-.045em; }
+html[lang=ja] .hero-copy.hero-composition .hero-slogan { font-size:clamp(38px,3.85vw,60px); }
+html[lang=ja] .hero-composition .hero-slogan-context { font-size:.8em; }
+html[lang=ja] .hero-composition .hero-slogan-light { font-size:1.05em; }
+@media(max-width:1100px) and (min-width:641px) { .home-scene .hero-copy.hero-composition { padding-top:130px; } .hero-copy.hero-composition .hero-slogan { font-size:42px; } html[lang=en] .hero-copy.hero-composition .hero-slogan { font-size:43px; } html[lang=ja] .hero-copy.hero-composition .hero-slogan { font-size:37px; } }
+@media(max-width:640px) {
+ .home-scene .hero-copy.hero-composition { padding-top:64px;width:calc(100% - 44px);margin-left:22px; }
+ .hero-copy.hero-composition .hero-slogan { font-size:34px;line-height:1.27;margin-bottom:17px;letter-spacing:-.03em; }
+ .hero-composition .hero-slogan-opening { letter-spacing:.015em; }
+ .hero-composition .hero-slogan-ending { margin-top:.12em;gap:.22em; }
+ .hero-composition .hero-slogan-context { font-size:.81em;letter-spacing:.005em; }
+ .hero-composition .hero-slogan-light { font-size:1.23em;letter-spacing:-.04em; }
+ .hero-copy.hero-composition>p { font-size:11px;line-height:1.85;letter-spacing:.02em;margin-bottom:19px;max-width:300px; }
+ .hero-composition .hero-actions { gap:17px; }
+ .hero-composition .hero-slogan-orbit i { width:4px;height:4px;top:-1.5px; }
+ .home-scene .scene-bottom { left:22px;right:18px;gap:10px; }
+ .home-scene .view-switch { flex:1;min-width:0;gap:12px;white-space:normal; }
+ .home-scene .view-switch>span { flex-shrink:0; }
+ .home-scene .view-switch>a { flex:1;min-width:0;line-height:1.4; }
+ .home-scene .view-switch svg { flex-shrink:0; }
+ .home-scene .scene-count { flex-shrink:0;white-space:nowrap;gap:3px; }
+ .home-scene .scene-info summary { width:44px;height:44px; }
+ html[lang=en] .hero-copy.hero-composition .hero-slogan { font-size:36px;line-height:1.16; }
+ html[lang=en] .hero-composition .hero-slogan-context { font-size:.71em; }
+ html[lang=en] .hero-composition .hero-slogan-light { font-size:1.05em; }
+ html[lang=ja] .hero-copy.hero-composition .hero-slogan { font-size:31px; }
+ html[lang=ja] .hero-composition .hero-slogan-light { font-size:1.06em; }
+}
+@media(max-width:375px) {
+ .hero-copy.hero-composition .hero-slogan { font-size:32px; }
+ html[lang=en] .hero-copy.hero-composition .hero-slogan { font-size:33px; }
+ html[lang=ja] .hero-copy.hero-composition .hero-slogan { font-size:29px; }
+ .hero-composition .hero-actions { gap:15px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .hero-composition .hero-slogan-opening,.hero-composition .hero-slogan-ending,.hero-composition .hero-slogan-text,.hero-composition .hero-slogan-orbit i,.hero-composition>p,.hero-composition .hero-actions { animation:none!important; }
+}
+
+/* One contextual help line; navigation stays in the site header. */
+.home-scene .globe-help { margin:0; padding:0; gap:10px; }
+@media(max-width:640px) { .home-scene .scene-bottom { justify-content:flex-end; } }
+
+/* ── 灯夜 typography v2 ─────────────────────────────────────────────
+   Serif title that surfaces like ink; 亮起来 in brush script that is lit
+   from an ember, keeps breathing, and sends a few sparks upward. */
+.hero-copy.hero-composition .hero-slogan { font-family: "Noto Serif SC", var(--font-title); font-weight: 600; letter-spacing: .04em; line-height: 1.22; }
+.hero-composition .hero-slogan-opening, .hero-composition .hero-slogan-ending { animation: none; }
+.hero-composition .hero-slogan-opening { color: var(--ink-1); letter-spacing: .08em; text-shadow: 0 0 40px rgb(185 199 255 / .12); }
+.hero-composition .hero-slogan-context { font-weight: 400; color: rgb(214 210 230 / .78); letter-spacing: .1em; }
+.hero-composition .hero-char { display: inline-block; animation: hero-ink 1200ms var(--ease-out) both; animation-delay: calc(140ms + var(--i) * 80ms); }
+@keyframes hero-ink { from { opacity: 0; filter: blur(10px); transform: translateY(.22em) scale(1.04); } 55% { opacity: .9; } to { opacity: 1; filter: blur(0); transform: none; } }
+
+.hero-composition .hero-slogan-light { padding: 0 .06em .14em; isolation: isolate; animation: hero-kindle 1800ms var(--ease-out) 900ms both; }
+.hero-composition .hero-slogan-light::before { content: ''; position: absolute; z-index: -1; inset: -.35em -.45em -.2em; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 190 110 / .28), rgb(255 160 80 / .1) 55%, transparent); filter: blur(6px); animation: hero-halo 5.2s ease-in-out 2.4s infinite; }
+.hero-composition .hero-slogan-text {
+  background: linear-gradient(100deg, #f6dfb4 0%, #ffcf7f 22%, #fff6df 34%, #ffc46b 46%, #f2d29c 64%, #ffdf9f 82%, #f6dfb4 100%);
+  background-size: 240% 100%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: hero-light-pass 6.4s ease-in-out infinite, hero-glow 5.2s ease-in-out 2.4s infinite;
+  filter: drop-shadow(0 0 14px rgb(255 180 90 / .35));
+}
+html[lang=zh-CN] .hero-composition .hero-slogan-text { font-family: "Ma Shan Zheng Hero", var(--font-title); font-weight: 400; font-size: 1.28em; line-height: 1; letter-spacing: .02em; transform: translateY(.06em) rotate(-2deg); }
+html:is([lang=en],[lang=ja],[lang=zh-TW]) .hero-composition .hero-slogan-text { font-weight: 700; font-style: italic; }
+@keyframes hero-kindle { 0% { opacity: 0; filter: brightness(.25) saturate(.3) blur(3px); } 35% { opacity: 1; filter: brightness(.5) saturate(.6) blur(1px); } 70% { filter: brightness(1.35) saturate(1.15); } 100% { opacity: 1; filter: none; } }
+@keyframes hero-glow { 0%, 100% { filter: drop-shadow(0 0 12px rgb(255 180 90 / .28)); } 50% { filter: drop-shadow(0 0 26px rgb(255 175 80 / .6)) drop-shadow(0 0 6px rgb(255 230 180 / .5)); } }
+@keyframes hero-halo { 0%, 100% { opacity: .65; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.06); } }
+
+.hero-composition .hero-embers { position: absolute; inset: -.2em 0 .2em; pointer-events: none; }
+.hero-composition .hero-embers i { position: absolute; bottom: 22%; left: calc(8% + var(--e) * 13.5%); width: 3px; height: 3px; border-radius: 50%; background: #ffe2a8; box-shadow: 0 0 6px 2px rgb(255 180 90 / .75); opacity: 0; animation: hero-ember 4.2s ease-in calc(2.6s + var(--e) * .62s) infinite; }
+.hero-composition .hero-embers i:nth-child(even) { width: 2px; height: 2px; animation-duration: 5.1s; }
+@keyframes hero-ember { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 15% { opacity: .95; } 70% { opacity: .5; } 100% { opacity: 0; transform: translate(calc((var(--e) - 3) * 4px), -1.25em) scale(.35); } }
+
+.hero-composition .hero-slogan-orbit { background: linear-gradient(90deg, #ffc87200, #ffc872aa 38%, #ffe2a8 62%, #ffc87200); opacity: .8; }
+.hero-composition .hero-slogan-orbit i { background: #fff1cf; box-shadow: 0 0 12px 3px rgb(255 190 110 / .7); }
+.hero-copy.hero-composition > p { color: rgb(214 210 230 / .72); letter-spacing: .08em; }
+
+.hero-composition[data-motion=paused] :is(.hero-char, .hero-slogan-light, .hero-slogan-light::before, .hero-embers i) { animation-play-state: paused; }
+.hero-composition[data-motion=still] :is(.hero-char, .hero-slogan-light, .hero-embers i) { animation: none !important; }
+.hero-composition[data-motion=still] .hero-slogan-light::before { animation: none !important; }
+.hero-composition[data-motion=still] .hero-embers { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-composition :is(.hero-char, .hero-slogan-light, .hero-embers i), .hero-composition .hero-slogan-light::before { animation: none !important; }
+  .hero-composition .hero-embers { display: none; }
+}
+html:is([lang=en],[lang=ja],[lang=zh-TW]) .hero-composition .hero-slogan-text { padding-right: .14em; margin-right: -.08em; }
+
+/* Tagline: what you can release, then one quiet line */
+.hero-copy.hero-composition > p.hero-tagline { display: grid; gap: 10px; margin-bottom: 30px; }
+.hero-tagline-kinds { display: inline-flex; align-items: center; gap: 10px; width: fit-content; font-size: 12px; letter-spacing: .38em; color: #e9c88e; }
+.hero-tagline-kinds::before { content: ''; width: 26px; height: 1px; background: linear-gradient(90deg, transparent, #ffc872); }
+.hero-tagline-line { font-family: "Noto Serif SC", var(--font-title); font-size: 15px; letter-spacing: .12em; color: rgb(232 228 240 / .78); }
+html[lang=en] .hero-tagline-kinds { letter-spacing: .22em; text-transform: uppercase; font-size: 11px; }
+html[lang=en] .hero-tagline-line { letter-spacing: .02em; }
+@media (max-width: 640px) {
+  .hero-tagline-kinds { font-size: 11px; letter-spacing: .28em; }
+  .hero-tagline-line { font-size: 13px; letter-spacing: .06em; }
+}
+/* The hero overlays the map: only its controls take the pointer, so map controls beneath stay usable. */
+.hero-copy.hero-composition { pointer-events: none; }
+.hero-copy.hero-composition :is(a, button, details, summary, input, select, label) { pointer-events: auto; }
+.hero-copy.hero-composition .hero-slogan { pointer-events: none; }
+/* On narrow screens the region list needs the whole stage; the hero steps aside while it is open. */
+.hero-copy.hero-composition { transition: opacity var(--dur-move) var(--ease-out), visibility var(--dur-move); }
+@media (max-width: 900px) { .home-scene:has(.map-overview-menu) .hero-copy.hero-composition { opacity: 0; visibility: hidden; } }

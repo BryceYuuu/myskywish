@@ -1,0 +1,7 @@
+.scene-view-toggle { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid #f1ead82b; border-radius: 12px; background: #101a29b8; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); pointer-events: auto; }
+.scene-view-toggle > * { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 9px; font-size: 12px; letter-spacing: .06em; text-decoration: none; color: #d8d2c6; }
+.scene-view-toggle > a:hover { color: #fff3dc; background: #ffffff10; }
+.scene-view-toggle > [aria-current=page] { color: #3b2410; background: #f2c27a; }
+/* Both views place it the same way: under the place name and its wish count. */
+.sky-caption .scene-view-toggle, .city3d-caption .scene-view-toggle { margin-top: 14px; white-space: nowrap; letter-spacing: normal; }
+@media (max-width: 767px) { .scene-view-toggle > * { min-height: 30px; padding: 0 10px; } .sky-caption .scene-view-toggle, .city3d-caption .scene-view-toggle { margin-top: 12px; } }

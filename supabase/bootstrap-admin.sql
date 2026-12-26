@@ -1,0 +1,6 @@
+-- Run only in the trusted Supabase SQL editor after the administrator verifies their own account.
+-- Replace the UUID placeholder with that exact Auth user ID. Never select or transfer ownership by email.
+-- This file deliberately performs no mutation until the operator replaces and uncomments the command.
+-- insert into private.admins(user_id)
+-- select id from auth.users where id = 'REPLACE_WITH_VERIFIED_ADMIN_UUID'::uuid and email_confirmed_at is not null
+-- on conflict do nothing;

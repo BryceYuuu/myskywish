@@ -1,0 +1,24 @@
+.my-collection-switch{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:0 0 24px;min-width:0}
+.my-collection-switch button{min-height:48px;padding:10px 2px;color:var(--muted);font-size:15px;border-bottom:2px solid transparent;display:flex;align-items:center;gap:8px}
+.my-collection-switch button[aria-pressed=true]{border-bottom-color:var(--gold);color:var(--text)}
+.bookmarks{min-width:0}.bookmark-heading{display:flex;align-items:center;gap:18px;margin:0 0 18px}.bookmark-heading>div{flex:1;min-width:0}
+.bookmark-heading h2{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:550;margin-bottom:7px}.bookmark-heading p{font-size:13px;color:var(--muted);line-height:1.8;margin:0;max-width:560px}
+.bookmark-list{display:grid;gap:12px}.bookmark-item{position:relative;min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:14px;overflow:hidden}
+.bookmark-open{display:block;width:100%;text-align:left;padding:22px 58px 25px 23px;min-height:145px;transition:background 160ms ease}.bookmark-open:hover{background:rgba(255,255,255,.035)}.bookmark-open:focus-visible{outline-offset:-4px}
+.bookmark-meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px}.bookmark-open p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;margin:17px 0 0}
+.bookmark-open-arrow{position:absolute;right:24px;bottom:22px;color:var(--muted)}.bookmark-remove{position:absolute;right:8px;top:7px}.bookmark-unavailable{padding:24px 60px 20px 23px;min-height:142px}.bookmark-unavailable h3{font-size:16px;font-weight:500;margin-bottom:9px}.bookmark-unavailable p{color:var(--muted);font-size:14px;line-height:1.75;margin:0}.bookmark-unavailable .text-button{margin-top:8px}
+.bookmark-empty{padding:60px 20px;text-align:center;border:1px dashed var(--line);border-radius:16px}.bookmark-empty>svg{color:var(--gold);margin-bottom:17px}.bookmark-empty h2{font-size:22px;font-weight:500;margin-bottom:12px}.bookmark-empty p{color:var(--muted);font-size:14px}.bookmark-empty .button{margin-top:15px}.bookmark-notice,.bookmark-loading{color:var(--muted);font-size:14px}.bookmark-more{display:flex;margin:24px auto 0}
+@media(max-width:600px){.my-collection-switch{gap:24px}.bookmark-heading{gap:8px}.bookmark-heading h2{font-size:15px}.bookmark-open{padding:20px 52px 25px 18px}.bookmark-open p{font-size:15px}.bookmark-meta{gap:9px}.bookmark-unavailable{padding:22px 54px 18px 18px}.bookmark-empty{padding:42px 18px}.bookmark-empty h2{font-size:19px}}
+
+/* Collections use the same flat paper surface as published wishes. */
+.my-collection-switch{gap:6px;padding:0 0 16px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.my-collection-switch button{min-height:44px;border:0;border-radius:10px;padding:10px 16px;font-size:14px;color:var(--muted)}
+.my-collection-switch button[aria-pressed=true]{border:0;color:var(--ui-purple);background:var(--ui-lilac)}
+.bookmark-heading h2{color:var(--text);font-size:15px;font-weight:500}
+.bookmark-heading p{font-size:12px;max-width:520px}
+.bookmark-item{background:var(--ui-surface);border:1px solid var(--line);border-radius:18px}
+.bookmark-open:hover{background:rgb(160 172 255 / .06)}
+.bookmark-open p{color:var(--text);font-size:17px;font-weight:450}
+.bookmark-empty{background:var(--ui-surface);border-color:var(--line);border-radius:20px}
+.bookmark-empty h2{font-size:21px;font-weight:500}
+@media(max-width:600px){.my-collection-switch button{font-size:13px;padding:10px 13px}.bookmark-open p{font-size:16px}.bookmark-empty h2{font-size:19px}}

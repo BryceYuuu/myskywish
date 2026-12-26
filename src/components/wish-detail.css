@@ -1,0 +1,176 @@
+/* A quiet, flat reading card against the night sky. */
+.wish-modal-backdrop {
+  align-items: center;
+  padding: 24px;
+  background: rgb(9 14 25 / 64%);
+  backdrop-filter: blur(12px);
+}
+.wish-nested-backdrop { z-index: 90; }
+.wish-modal,
+.wish-secondary-modal,
+.standalone-detail .wish-detail {
+  --text: var(--paper-ink);
+  --muted: var(--paper-muted);
+  --line: rgb(120 80 30 / .16);
+  --gold: #8a5a22;
+  --gold-bright: #6b4318;
+  color-scheme: light;
+  color: var(--text);
+  background: var(--paper-surface);
+  border: 0;
+  box-shadow: 0 24px 80px #03081330;
+  font-family: var(--font-sans);
+  text-shadow: none;
+}
+.wish-modal {
+  position: relative;
+  inset: auto;
+  width: min(660px, 100%);
+  height: auto;
+  max-height: min(860px, calc(100dvh - 64px));
+  border-radius: 28px;
+  padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(120 80 30 / .16) transparent;
+  animation: wish-arrive 240ms cubic-bezier(.2,.8,.2,1);
+}
+.wish-modal > .modal-top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 18px 26px 8px 36px;
+  margin: 0;
+  background: var(--paper-surface);
+}
+.wish-modal > .modal-top .eyebrow {
+  color: var(--paper-muted);
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .3px;
+}
+.wish-modal .icon-button,
+.wish-secondary-modal .icon-button,
+.wish-detail .icon-button {
+  color: var(--paper-muted);
+  background: transparent;
+  border: 0;
+}
+.wish-modal > .modal-top .icon-button { min-width: 44px; min-height: 44px; width: 44px; height: 44px; position: relative; isolation: isolate; }
+.wish-modal > .modal-top .icon-button::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: rgb(120 80 30 / .09); z-index: -1; }
+.wish-modal .icon-button:hover,
+.wish-secondary-modal .icon-button:hover,
+.wish-detail .icon-button:hover { color: var(--paper-ink); background: rgb(120 80 30 / .09); }
+.wish-modal .lucide,
+.wish-detail .lucide,
+.wish-secondary-modal .lucide { filter: none; stroke-width: 1.8; }
+.wish-modal > .wish-detail { padding: 12px 36px 24px; }
+.wish-topline { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.wish-modal .wish-topline { position: absolute; top: 18px; right: 74px; margin: 0; z-index: 6; }
+.wish-modal > .modal-top .eyebrow { padding-right: 52px; }
+.wish-type { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 5px 12px; border-radius: 9px; background: rgb(120 80 30 / .09); color: #8a5a22; font-size: 12px; font-weight: 600; letter-spacing: .2px; }
+.wish-type.type-idea { background: rgb(120 80 30 / .09); color: #347562; }
+.wish-type.type-need { background: rgb(120 80 30 / .09); color: #6b4318; }
+.wish-example { color: var(--paper-muted); font-size: 11px; }
+.wish-detail .detail-more-wrap { margin-left: auto; }
+.wish-detail .detail-more-wrap > .icon-button { min-height: 44px; min-width: 44px; }
+.wish-detail .detail-menu { width: 230px; background: var(--paper-surface); border: 1px solid rgb(120 80 30 / .16); border-radius: 14px; box-shadow: 0 8px 30px #25223114; top: 42px; color: var(--paper-muted); padding: 6px; }
+.wish-detail .detail-menu button,
+.wish-detail .detail-menu a { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 9px 12px; border-radius: 8px; text-align: left; font-size: 12px; }
+.wish-detail .detail-menu button:hover,
+.wish-detail .detail-menu a:hover { background: rgb(120 80 30 / .09); }
+.idea-detail.wish-detail .wish-full { font-family: var(--font-letter); font-size: 23px; line-height: 1.8; font-weight: 450; letter-spacing: .15px; color: var(--paper-ink); padding: 0; margin: 0 0 20px; overflow-wrap: anywhere; }
+.wish-tags { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 28px; }
+.wish-tags span { color: #8a5a22; font-size: 12px; font-weight: 450; }
+.wish-author { display: flex; align-items: center; gap: 10px; min-width: 0; margin-bottom: 24px; }
+.wish-avatar { display: flex; justify-content: center; align-items: center; width: 38px; height: 38px; flex-shrink: 0; background: rgb(120 80 30 / .09); color: #8a5a22; border-radius: 14px; }
+.wish-author-name { min-width: 0; font-size: 12px; font-weight: 500; color: var(--paper-muted); overflow-wrap: anywhere; }
+.wish-author-name small { display: block; font-size: 11px; font-weight: 400; color: var(--paper-muted); margin-top: 1px; }
+.wish-location { display: flex; align-items: center; gap: 5px; margin-left: auto; color: var(--paper-muted); font-size: 11px; max-width: 44%; overflow-wrap: anywhere; }
+.wish-location.is-link { padding: 4px 10px; border-radius: 999px; background: rgb(120 80 30 / .08); color: #8a5a22; transition: background 150ms ease, color 150ms ease; }
+.wish-location.is-link:hover { background: rgb(120 80 30 / .16); color: #6b4318; }
+.wish-context { display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap; padding: 15px 0; border-top: 1px solid rgb(120 80 30 / .16); color: var(--paper-muted); font-size: 11px; }
+.wish-progress { display: inline-flex; align-items: center; gap: 6px; color: #537768; white-space: nowrap; }
+.wish-progress i { width: 6px; height: 6px; background: #80ad97; border-radius: 50%; }
+.wish-progress.progress-paused { color: var(--paper-muted); }
+.wish-progress.progress-paused i { background: #b4a9bd; }
+.wish-intent { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wish-intent > span { color: var(--paper-muted); }
+.wish-detail .wish-actions { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; margin: 6px 0 0; }
+.wish-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border: 0; border-radius: 12px; padding: 10px 14px; color: var(--paper-muted); background: rgb(120 80 30 / .09); font-size: 12px; font-weight: 550; line-height: 1.35; transition: background 150ms ease, color 150ms ease; }
+.wish-action:hover:not(:disabled) { background: rgb(120 80 30 / .14); }
+.wish-action b { font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 550; }
+.wish-action.wish-support { color: #93394a; background: #f6e2dc; }
+.wish-action.wish-support:hover:not(:disabled),.wish-action.wish-support.reacted { background: #f1ced5; color: #8a3242; }
+.wish-action.wish-same { color: #35604f; background: #e9dcbf; }
+.wish-action.wish-same:hover:not(:disabled),.wish-action.wish-same.reacted { color: #2f5a49; background: #e0d0ad; }
+.wish-action.wish-dislike { color: #8a5a22; background: rgb(120 80 30 / .09); }
+.wish-action.wish-dislike:hover:not(:disabled),.wish-action.wish-dislike.reacted { color: #6b4318; background: rgb(120 80 30 / .14); }
+.wish-action.wish-bookmark { margin-left: auto; }
+.wish-action.wish-bookmark.is-saved { background: rgb(120 80 30 / .14); color: #8a5a22; }
+.wish-action.wish-share { min-width: 44px; padding-inline: 12px; background: transparent; color: var(--paper-muted); }
+.wish-action.wish-share:hover { background: rgb(120 80 30 / .09); }
+.wish-location-note { margin-top: 10px; color: var(--paper-muted); font-size: 11px; }
+.wish-location-note summary { display: flex; align-items: center; gap: 5px; width: fit-content; min-height: 44px; cursor: pointer; list-style: none; }
+.wish-location-note summary::-webkit-details-marker { display: none; }
+.wish-location-note[open] summary svg { transform: rotate(180deg); }
+.wish-detail .wish-location-note p { margin: 6px 0 0; font-size: 11px; line-height: 1.7; color: var(--paper-muted); }
+.wish-detail .notice { background: rgb(120 80 30 / .09); border: 0; color: #8a5a22; margin: 16px 0 0; padding: 12px 14px; font-size: 12px; border-radius: 12px; }
+.wish-detail .notice.error,.wish-secondary-modal .notice.error { background: rgb(120 80 30 / .09); color: #b55157; border: 0; }
+.wish-notice a { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; color: #8a5a22; }
+.wish-contact { padding: 18px; margin-top: 20px; display: flex; align-items: center; gap: 14px; background: rgb(120 80 30 / .09); border-radius: 16px; }
+.wish-contact strong { font-size: 12px; font-weight: 550; color: #6b4318; }
+.wish-detail .wish-contact p { margin: 5px 0 0; color: #8a5a22; font-size: 11px; line-height: 1.7; }
+.wish-contact .wish-action { flex-shrink: 0; background: rgb(120 80 30 / .14); color: #8a5a22; }
+.wish-secondary-modal { border-radius: 24px; }
+.wish-secondary-modal h2 { color: var(--paper-ink); font-family: var(--font-sans); font-weight: 550; }
+.wish-secondary-modal .eyebrow { color: #8a5a22; }
+.wish-secondary-modal .field { background: rgb(120 80 30 / .09); color: var(--paper-ink); border-color: rgb(120 80 30 / .16); }
+.wish-secondary-modal .field::placeholder { color: var(--paper-muted); }
+.wish-secondary-modal .label { color: #8a5a22; }
+.wish-secondary-modal .button-primary { color: #fff; background: #8671aa; border: 0; text-shadow: none; box-shadow: none; }
+.wish-secondary-modal .button-primary:hover { background: #755e9b; filter: none; box-shadow: none; }
+.wish-modal .button-secondary { color: #8a5a22; background: rgb(120 80 30 / .14); border: 0; box-shadow: none; }
+.wish-modal .empty-state { padding-inline: 30px; }
+.standalone-detail .idea-detail.wish-detail { padding: 32px 36px; border: 0; border-radius: 28px; margin: 24px auto 40px; max-width: 660px; }
+@keyframes wish-arrive { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+@media(max-width:640px) {
+  .wish-modal-backdrop { padding: 16px; align-items: center; }
+  .wish-modal { width: 100%; max-height: calc(100dvh - 40px); border-radius: 24px; }
+  .wish-modal > .modal-top { padding: 14px 18px 4px 24px; }
+  .wish-modal .wish-topline { top: 14px; right: 64px; }
+  .wish-modal > .modal-top .eyebrow { font-size: 11px; }
+  .wish-modal > .wish-detail { padding: 12px 24px 20px; }
+  .wish-topline { margin-bottom: 18px; }
+  .idea-detail.wish-detail .wish-full { font-size: 21px; line-height: 1.75; margin-bottom: 18px; }
+  .wish-tags { margin-bottom: 24px; }
+  .wish-author { margin-bottom: 20px; }
+  .wish-location { font-size: 11px; }
+  .wish-context { gap: 10px 16px; font-size: 11px; padding-block: 14px; }
+  .wish-detail .wish-actions { gap: 7px; }
+  .wish-action { padding: 10px 12px; font-size: 11px; gap: 6px; border-radius: 11px; min-height: 44px; }
+  .wish-detail .wish-actions { display: grid; grid-template-columns: 1fr 1fr 44px; }
+  .wish-detail .wish-support { grid-column: 1; }
+  .wish-detail .wish-dislike { grid-column: 2; }
+  .wish-detail .wish-share { grid-column: 3; grid-row: 1; }
+  .wish-detail .wish-bookmark { grid-column: 1 / 4; margin-left: 0; }
+  .wish-kind-need .wish-same { grid-column: 1 / 3; grid-row: 2; }
+  .wish-kind-need .wish-bookmark { grid-column: 3; grid-row: 2; padding-inline: 12px; }
+  .wish-kind-need .wish-bookmark > span { display: none; }
+  .wish-location-note { margin-top: 14px; }
+  .wish-contact { padding: 16px; flex-wrap: wrap; }
+  .wish-contact .wish-action { width: 100%; }
+  .wish-secondary-modal { padding: 20px; }
+  .standalone-detail .idea-detail.wish-detail { padding: 24px; border-radius: 24px; }
+}
+@media(prefers-reduced-motion:reduce) { .wish-modal-backdrop,.wish-modal,.wish-secondary-modal { animation: none; } .wish-action { transition: none; } }
+html[data-reduced-motion=true] .wish-modal-backdrop,html[data-reduced-motion=true] .wish-modal,html[data-reduced-motion=true] .wish-secondary-modal { animation: none; }
+
+/* Share dialog: the card preview keeps its 3:4 shape while it is being drawn. */
+.share-dialog .share-card-frame { aspect-ratio: 3 / 4; width: min(100%, 320px, 46dvh); margin: 4px auto 0; border-radius: 14px; overflow: hidden; background: #171638; display: grid; place-items: center; box-shadow: 0 10px 34px #25223126; }
+.share-dialog .share-card-frame img { display: block; width: 100%; height: 100%; -webkit-touch-callout: default; user-select: auto; }
+.share-dialog .share-card-frame p { margin: 0; padding: 20px; color: #d9d2ec; font-size: 13px; text-align: center; }
+.share-dialog .share-hint { margin: 12px 0 0; color: var(--paper-muted); font-size: 12px; text-align: center; }
+.share-dialog .share-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.share-dialog .share-actions .button { min-height: 44px; }
+.share-dialog .share-actions .button:not(.button-primary) { background: rgb(120 80 30 / .09); color: var(--paper-ink); border-color: rgb(120 80 30 / .16); }

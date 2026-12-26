@@ -1,0 +1,25 @@
+const previewOrigin = new URL(process.env.APP_TEST_URL || 'http://127.0.0.1:3002').origin;
+import { chromium, expect } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+
+await mkdir('docs/screenshots', { recursive: true });
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const context = await browser.newContext({ viewport: { width: 1280, height: 1000 }, recordVideo: { dir: 'test-results-video', size: { width: 1280, height: 1000 } } });
+const page = await context.newPage();
+await page.goto(`${previewOrigin}/my`);
+await page.getByRole('button', { name: '再放飞一个想法' }).click();
+const dialog = page.getByRole('dialog', { name: '放飞一个想法' });
+await dialog.getByLabel('写下你的想法').fill('想把家乡正在消失的方言录下来，留给以后的小孩听。');
+await dialog.getByRole('checkbox', { name: /同意按/ }).check();
+await page.waitForTimeout(500);
+await dialog.getByRole('button', { name: '放飞愿望' }).click();
+await expect(dialog.getByText('愿望，向远方。')).toBeVisible();
+await page.waitForTimeout(750);
+await page.screenshot({ path: 'docs/screenshots/lantern-release.png' });
+await expect(dialog.getByText('愿望已收好。')).toBeVisible();
+await page.waitForTimeout(800);
+await page.screenshot({ path: 'docs/screenshots/publish-success.png' });
+await context.close();
+await page.video().saveAs('docs/screenshots/lantern-release.webm');
+await browser.close();
+console.log('放飞动画录制完成：docs/screenshots/lantern-release.webm');

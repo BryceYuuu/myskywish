@@ -1,0 +1,5 @@
+.my-responses-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.my-responses-heading .community-inbox-tabs{margin:0;min-width:0}
+.my-responses-heading>.icon-button{flex-shrink:0}
+.my-responses .community-inbox-toolbar{justify-content:flex-end}
+@media(max-width:600px){.my-responses-heading{gap:6px}.my-responses-heading .community-inbox-tabs{gap:3px}.my-responses-heading .community-inbox-tabs>button{padding-inline:10px}}

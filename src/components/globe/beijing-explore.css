@@ -1,0 +1,8 @@
+.city-panorama[data-floating-city=true] .panorama-bottom{gap:12px}
+.city-panorama[data-floating-city=true][data-detail-view=true] .sky-caption{opacity:0}
+@media(max-width:767px){
+ .city-panorama[data-floating-city=true] .panorama-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;width:calc(100% - 28px)}
+ .city-panorama[data-floating-city=true] .panorama-controls{grid-column:2;justify-self:end}
+ .city-panorama[data-floating-city=true] .panorama-hint{grid-column:1/-1;justify-self:end;max-width:100%}
+ .city-panorama[data-floating-city=true] .lantern-flow-next{grid-column:1/-1;justify-self:end}
+}

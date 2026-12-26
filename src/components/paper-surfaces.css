@@ -1,0 +1,132 @@
+/* 宣纸 surfaces: writing a wish and reading one. Re-scopes the shared variables so existing rules render as warm paper. */
+:root {
+  --paper-surface: var(--paper-fibers), var(--paper-grain), radial-gradient(120% 90% at 30% 0%, #fbf1da, var(--paper) 55%, var(--paper-deep));
+}
+.flow-dialog.publish-minimal,
+.wish-modal,
+.standalone-detail .wish-detail {
+  --text: var(--paper-ink);
+  --muted: var(--paper-muted);
+  --line: rgb(120 80 30 / .16);
+  --panel: rgb(255 250 236 / .55);
+  --panel-raised: rgb(255 250 236 / .75);
+  --gold: #8a5a22;
+  --gold-bright: #6b4318;
+  --ui-ink: var(--paper-ink);
+  --ui-muted: var(--paper-muted);
+  --ui-line: rgb(120 80 30 / .16);
+  --ui-paper: transparent;
+  --ui-surface: rgb(255 250 236 / .55);
+  --ui-lilac: rgb(160 100 40 / .12);
+  --ui-purple: #7a4f1c;
+  --ui-mint: rgb(90 130 90 / .14);
+  --ui-mint-ink: #46684a;
+  --ui-rose: rgb(170 90 100 / .12);
+  --ui-rose-ink: #96424f;
+  --accent-text: #8a5a22;
+  --accent-warm: #8a5a22;
+  --text-soft: #5a4630;
+  color: var(--paper-ink);
+  color-scheme: light;
+  background: var(--paper-surface);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .6) inset, 0 40px 100px -30px rgb(0 0 0 / .85), 0 0 120px -40px rgb(255 190 110 / .4);
+}
+.flow-dialog.publish-minimal .publish-minimal { background: transparent; }
+
+/* Writing */
+.publish-minimal textarea,
+.publish-minimal .publish-paper textarea {
+  font-family: var(--font-letter);
+  font-size: 21px;
+  line-height: 36px;
+  color: var(--paper-ink);
+  background: repeating-linear-gradient(180deg, transparent 0 35px, rgb(120 80 30 / .14) 35px 36px);
+  background-attachment: local;
+  padding: 0 2px;
+  border: 0;
+  box-shadow: none;
+}
+.publish-minimal textarea::placeholder { color: rgb(120 90 60 / .45); }
+.publish-minimal .field { background: rgb(255 252 242 / .55); border-color: rgb(120 80 30 / .2); color: var(--paper-ink); }
+.publish-minimal .field:focus { border-color: #b07a35; box-shadow: 0 0 0 4px rgb(200 140 60 / .14); }
+.publish-minimal .publish-minimal-heading h2 { font-family: var(--font-title); font-weight: 400; letter-spacing: .12em; color: var(--paper-ink); }
+.publish-minimal .publish-tag-chip { color: var(--paper-ink); background: rgb(120 80 30 / .08); }
+.publish-minimal .publish-kind label { color: var(--paper-muted); }
+.publish-minimal .publish-kind label.selected,
+.publish-minimal .publish-kind .publish-kind-idea.selected { color: var(--paper-ink); background: rgb(120 80 30 / .11); }
+.publish-minimal .flight-scene { background: linear-gradient(180deg, #0a0f26, #151a3d 70%, #2a2347); }
+.publish-minimal .flight-copy { color: var(--ink-1); }
+.publish-minimal .button-secondary,
+.wish-modal .button-secondary,
+.standalone-detail .wish-detail .button-secondary { color: var(--paper-ink); background: rgb(120 80 30 / .08); border-color: rgb(120 80 30 / .18); backdrop-filter: none; }
+.publish-minimal .button-secondary:hover,
+.wish-modal .button-secondary:hover,
+.standalone-detail .wish-detail .button-secondary:hover { background: rgb(120 80 30 / .14); }
+.publish-minimal .icon-button:hover,
+.wish-modal .icon-button:hover { background: rgb(120 80 30 / .1); color: var(--paper-ink); }
+.publish-minimal .notice,
+.wish-modal .notice { background: rgb(120 80 30 / .07); color: var(--paper-muted); box-shadow: none; }
+.publish-minimal .flow-check a,
+.wish-modal a:not(.button) { color: #8a5a22; }
+.publish-minimal .flow-segment,
+.wish-modal .flow-segment { background: rgb(120 80 30 / .08); box-shadow: none; }
+.publish-minimal .flow-segment button[aria-pressed=true],
+.wish-modal .flow-segment button[aria-pressed=true] { background: rgb(255 252 242 / .8); color: var(--paper-ink); box-shadow: 0 1px 3px rgb(80 50 20 / .15); }
+
+/* Reading */
+.wish-modal .wish-full,
+.standalone-detail .wish-detail .wish-full { font-family: var(--font-letter); color: var(--paper-ink); }
+.wish-modal .field,
+.standalone-detail .wish-detail .field { background: rgb(255 252 242 / .55); border-color: rgb(120 80 30 / .2); color: var(--paper-ink); }
+.wish-modal .field::placeholder,
+.standalone-detail .wish-detail .field::placeholder { color: rgb(120 90 60 / .5); }
+.wish-modal :is(.community-write-prompt,.community-composer,.community-inbox-tabs>button[aria-pressed=true]),
+.standalone-detail .wish-detail :is(.community-write-prompt,.community-composer) { background: rgb(120 80 30 / .07); }
+.wish-modal .community-write-prompt:hover { background: rgb(120 80 30 / .12); }
+
+/* Wick: writing slowly brings the flame to life (5 characters to light) */
+.publish-wick { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--paper-muted); }
+.publish-wick-bar { width: 64px; height: 4px; border-radius: 4px; background: rgb(120 80 30 / .14); overflow: hidden; flex: none; }
+.publish-wick-bar i { display: block; height: 100%; background: linear-gradient(90deg, #d8913f, #ffb85a); box-shadow: 0 0 8px #ffb85a; transition: width var(--dur-move) var(--ease-out); }
+.publish-wick[data-ready=true] { color: #8a5a22; }
+.publish-flight-button { gap: 8px; }
+.publish-flight-button.is-igniting { background-size: 200% 100%; animation: publish-ignite 900ms var(--ease-drift) infinite alternate; box-shadow: 0 0 0 1px rgb(255 224 170 / .7) inset, 0 12px 44px -6px rgb(255 160 70 / .85), 0 0 90px -6px rgb(255 190 110 / .8); }
+.publish-flight-button.is-igniting svg { animation: publish-flicker 380ms ease-in-out infinite alternate; }
+@keyframes publish-ignite { to { filter: brightness(1.12) saturate(1.1); } }
+@keyframes publish-flicker { to { transform: scale(1.15) rotate(-4deg); } }
+
+/* Flight: the paper gives way to the night sky the lantern rises into */
+.flow-dialog.publish-minimal.publish-success-dialog {
+  --text: var(--ink-1); --muted: var(--ink-2); --line: var(--hairline);
+  color: var(--ink-1); color-scheme: dark;
+  background: linear-gradient(180deg, #070b22 0%, #141a44 46%, #2e2a5a 78%, #4a3a63 100%);
+  box-shadow: var(--glass-border), 0 40px 100px -30px rgb(0 0 0 / .85), 0 0 120px -30px rgb(255 190 110 / .35);
+}
+.publish-minimal .flight-scene { background: radial-gradient(60% 40% at 50% 34%, rgb(255 190 110 / .1), transparent 70%); }
+.publish-minimal .flight-lantern { position: absolute; left: 0; right: 0; top: 0; height: 64%; pointer-events: none; }
+.publish-minimal .flight-orbit { opacity: .5; }
+.publish-minimal .flight-copy { position: relative; z-index: 1; margin-top: 300px; color: var(--ink-1); }
+.publish-minimal .flight-copy h2 { font-family: var(--font-title); font-weight: 400; letter-spacing: .12em; }
+.publish-minimal .flight-copy p { color: var(--ink-2); }
+.publish-minimal .flight-complete .flight-copy { margin-top: 300px; }
+.publish-success-dialog .button-secondary { color: var(--ink-1); background: rgb(160 172 255 / .1); border-color: var(--hairline-strong); }
+.publish-success-dialog .button-secondary:hover { background: rgb(160 172 255 / .18); }
+@media (max-width: 640px) { .publish-minimal .flight-copy, .publish-minimal .flight-complete .flight-copy { margin-top: 260px; } }
+@media (prefers-reduced-motion: reduce) { .publish-flight-button.is-igniting, .publish-flight-button.is-igniting svg { animation: none; } }
+.publish-minimal .flight-lantern canvas { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+
+/* 灯夜 · reactions answer with a small, meaningful motion */
+.wish-action { position: relative; isolation: isolate; }
+.wish-action::after { content: ''; position: absolute; inset: -2px; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; }
+.wish-action:is(.reacted, .is-saved)[data-burst=true] svg { animation: react-pop 520ms var(--ease-spring); }
+/* Support adds fuel to the lantern: a warm flare rises from the button */
+.wish-action.wish-support.reacted[data-burst=true]::after { background: radial-gradient(closest-side, rgb(255 190 110 / .65), transparent); animation: react-flare 900ms var(--ease-out); }
+/* Same need: a second small light kindles beside it */
+.wish-action.wish-same.reacted[data-burst=true]::after { background: radial-gradient(closest-side, rgb(255 214 150 / .55), transparent); animation: react-kindle 900ms var(--ease-out); }
+/* Saved: the lantern is tucked away into your cloud island */
+.wish-action.wish-bookmark.is-saved[data-burst=true]::after { background: radial-gradient(closest-side, rgb(185 199 255 / .5), transparent); animation: react-flare 800ms var(--ease-out); }
+@keyframes react-pop { 0% { transform: scale(1); } 35% { transform: scale(1.35) rotate(-8deg); } 100% { transform: scale(1); } }
+@keyframes react-flare { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: translateY(-10px) scale(1.5); } }
+@keyframes react-kindle { 0% { opacity: .9; transform: translateX(0) scale(.5); } 100% { opacity: 0; transform: translateX(14px) translateY(-8px) scale(1.4); } }
+@media (prefers-reduced-motion: reduce) { .wish-action svg, .wish-action::after { animation: none !important; } }
+html[data-reduced-motion=true] :is(.wish-action svg, .wish-action::after) { animation: none !important; }

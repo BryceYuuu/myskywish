@@ -1,0 +1,56 @@
+const previewOrigin = new URL(process.env.APP_TEST_URL || 'http://127.0.0.1:3002').origin;
+import { chromium, expect } from '@playwright/test';
+import * as THREE from 'three';
+import { SEED_IDEAS } from '../src/lib/seed';
+import { aggregatePoints, latLngPosition } from '../src/components/globe/geometry';
+
+async function main() {
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, reducedMotion: 'reduce' });
+const errors: string[] = [];
+page.on('pageerror', error => errors.push(error.message));
+await page.goto(`${previewOrigin}`, { waitUntil: 'networkidle' });
+await expect(page.locator('[data-testid="globe"]')).toHaveAttribute('data-renderer', 'webgl');
+const box = (await page.locator('canvas').boundingBox())!;
+const camera = new THREE.PerspectiveCamera(40, box.width / box.height, .1, 30);
+camera.position.set(...latLngPosition(22, 105, 6.1)); camera.lookAt(0, 0, 0); camera.updateMatrixWorld();
+const project = (lat: number, lng: number) => {
+ const v = new THREE.Vector3(...latLngPosition(lat, lng, 1.816)).project(camera);
+ return { x: box.x + (v.x + 1) * box.width / 2, y: box.y + (1 - v.y) * box.height / 2 };
+};
+const points = aggregatePoints(SEED_IDEAS.filter(i => i.location).map(idea => ({ id: idea.id, lat: idea.location!.lat, lng: idea.location!.lng, name: idea.location!.name, count: 1, ideas: [idea] })), 10);
+const target = points.find(p => p.ideas.some(i => i.id === 'demo-01'))!;
+const at = project(target.lat, target.lng);
+await page.mouse.move(at.x, at.y);
+const hover = page.locator('[data-testid="globe"] [role="status"]');
+await expect(hover).toBeVisible();
+console.log('HOVER', (await hover.innerText()).replace(/\n/g, ' | '));
+await page.screenshot({ path: 'docs/screenshots/globe-hover-1440.png' });
+await page.mouse.click(at.x, at.y);
+await expect(page.getByRole('dialog')).toBeVisible();
+console.log('POINT_CLICK', await page.getByRole('dialog').getAttribute('aria-label'));
+await page.keyboard.press('Escape');
+await expect(page.getByRole('dialog')).toHaveCount(0);
+const behind = SEED_IDEAS.find(i => i.id === 'demo-18')!.location!;
+const back = project(behind.lat, behind.lng);
+await page.mouse.move(back.x, back.y);
+await expect(hover).toHaveCount(0);
+console.log('BACK_POINT_OCCLUDED', true);
+await page.mouse.move(1090, 565); await page.mouse.down(); await page.mouse.move(800, 570, { steps: 18 }); await page.mouse.up();
+await page.waitForTimeout(450);
+await page.screenshot({ path: 'docs/screenshots/globe-dragged-1440.png' });
+await page.getByRole('button', { name: '恢复视角' }).click();
+await page.waitForTimeout(250);
+await page.mouse.move(at.x, at.y); await expect(hover).toBeVisible();
+console.log('DRAG_AND_RESET', true);
+await page.goto(`${previewOrigin}?webgl=off`, { waitUntil: 'networkidle' });
+await expect(page.locator('[data-testid="globe"]')).toHaveAttribute('data-renderer', 'static');
+const fallbackButtons = page.locator('[data-testid="globe"] button');
+console.log('STATIC_ACCESSIBLE_POINTS', await fallbackButtons.count());
+await fallbackButtons.filter({ hasText: '' }).first().click();
+await expect(page.getByRole('dialog')).toBeVisible();
+console.log('STATIC_CLICK', true);
+console.log('ERRORS', errors);
+await browser.close();
+}
+main().catch(error => { console.error(error); process.exit(1); });

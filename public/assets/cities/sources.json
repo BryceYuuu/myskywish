@@ -1,0 +1,1060 @@
+{
+  "generatedOn": "2026-10-10",
+  "tool": "Built-in image_gen.imagegen (not API/CLI)",
+  "scope": "AI-generated artistic interpretations, not real photos, live views, maps or measured architecture. 48 bespoke city-inspired floating scenes across 31 country/region codes; other mapped cities use 3 neutral or fictional urban floating templates. 102 floating-city day/night assets in total.",
+  "processing": "Floating-city PNGs inspected and encoded to 1672x941 WebP quality 88, alphaQuality 100, effort 6; genuine alpha retained. Shared rigid-plane rendering preserves straight architectural edges during bounded viewpoint changes and detail zoom. Procedural sky, moving clouds, lighting and interactive responses are rendered separately in code; no local deformable relief is applied to architecture. Day/night generative edits are not guaranteed pixel-identical.",
+  "assets": [
+    {
+      "id": "beijing",
+      "file": "/assets/cities/beijing.webp",
+      "bytes": 343814,
+      "sha256": "16e32474f449e851984f2768f0f81eeb207b8990ddabe1139c3d21566e0bbe09",
+      "generatedOn": "2026-10-13",
+      "presentation": "floating-city",
+      "hasAlpha": true
+    },
+    {
+      "id": "beijing",
+      "variant": "day",
+      "file": "/assets/cities/beijing-day.webp",
+      "bytes": 459784,
+      "sha256": "f12343a00e1fbc8eb058a8807a6030924ba899394363d6f47ccb9722b3e69e6a",
+      "generatedOn": "2026-10-13",
+      "presentation": "floating-city",
+      "hasAlpha": true
+    },
+    {
+      "id": "chengdu",
+      "variant": "day",
+      "file": "/assets/cities/chengdu-day.webp",
+      "bytes": 464980,
+      "sha256": "cc28c4c689d341200616fb73650c08519cdd87d526afb029824dd649cf4444ec",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "chengdu",
+      "variant": "night",
+      "file": "/assets/cities/chengdu.webp",
+      "bytes": 309376,
+      "sha256": "9f71c4583c0db7c0cf6b190c0c271f48c24a53dc3d90eec14cda544b77a8d2fe",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "dream-city",
+      "variant": "day",
+      "file": "/assets/cities/dream-city-day.webp",
+      "bytes": 588032,
+      "sha256": "78e38ee7d4dd1d5b83bd86b75d284f615e0644166504b920654b970ad5bf172f",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "dream-city",
+      "variant": "night",
+      "file": "/assets/cities/dream-city.webp",
+      "bytes": 396576,
+      "sha256": "d5ab7c2a795cdf9f578fdb77e7a26eada00e0a76f75c939f40f454c7c25be699",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "guangzhou",
+      "variant": "day",
+      "file": "/assets/cities/guangzhou-day.webp",
+      "bytes": 528590,
+      "sha256": "0ed00f5b438ab01d7eccd6cbca5a53432894a4ada121391613779a2ebcbc7bf1",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "guangzhou",
+      "variant": "night",
+      "file": "/assets/cities/guangzhou.webp",
+      "bytes": 379150,
+      "sha256": "d83e1a89e48e8ecd380a6110a9864894ffb46dc98aa4b75aa8973812cea4781f",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "hangzhou",
+      "variant": "day",
+      "file": "/assets/cities/hangzhou-day.webp",
+      "bytes": 519296,
+      "sha256": "b81266b1d699771f886576ab17abcd308e282a5a42d45f0db96154e63456cbc2",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "hangzhou",
+      "variant": "night",
+      "file": "/assets/cities/hangzhou.webp",
+      "bytes": 399544,
+      "sha256": "fc0e9f8217fe9e9ff4c0dc015ba700450aec4d89cd7de68129aa0835f85d4956",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "kyoto",
+      "variant": "day",
+      "file": "/assets/cities/kyoto-day.webp",
+      "bytes": 527726,
+      "sha256": "cdc8d291ddee86f046be2c8c115241ff1b2f816c36ef61fce3bb80d63816223c",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "kyoto",
+      "variant": "night",
+      "file": "/assets/cities/kyoto.webp",
+      "bytes": 375218,
+      "sha256": "d96a673c0e8fcbe37ee8959594f4968b5b4f5559aa2757ebcd1e5979c9571c40",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "london",
+      "variant": "day",
+      "file": "/assets/cities/london-day.webp",
+      "bytes": 498910,
+      "sha256": "167f37448426707253b5061c554b03ceb2a458107be05ea76e2c5903b0a6d1d1",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-13",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "london",
+      "variant": "night",
+      "file": "/assets/cities/london.webp",
+      "bytes": 372728,
+      "sha256": "6cdde955d5d83a6aad39ab2cf9ab0043300182dfc72af367fed79a2670220e8f",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-13",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "new-york",
+      "variant": "day",
+      "file": "/assets/cities/new-york-day.webp",
+      "bytes": 512854,
+      "sha256": "ebbc7974618bbda7b6844b46d3f2f0d932920c91f2a96baa2a617a8bda046f7c",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-13",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "new-york",
+      "variant": "night",
+      "file": "/assets/cities/new-york.webp",
+      "bytes": 404962,
+      "sha256": "b61285052a44581d287f2b32cbfc6639e217b42575973ec465454885f2cd70b6",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-13",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "paris",
+      "variant": "day",
+      "file": "/assets/cities/paris-day.webp",
+      "bytes": 547916,
+      "sha256": "f0cd448dfc71b285aaf1dc5beb26b8a3bd620d7a34ca72d80f278dbaa9c8dbb4",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-13",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "paris",
+      "variant": "night",
+      "file": "/assets/cities/paris.webp",
+      "bytes": 401546,
+      "sha256": "1a7a4a5d69643d0a824a2a90b810f863b0978f6b2e3f5f447a5c4b640ec637f0",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-13",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "san-francisco",
+      "variant": "day",
+      "file": "/assets/cities/san-francisco-day.webp",
+      "bytes": 518594,
+      "sha256": "29adf262b465da72d741492fa3fdebde42f942d282fed9aa77c79c7d6999cc6d",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "san-francisco",
+      "variant": "night",
+      "file": "/assets/cities/san-francisco.webp",
+      "bytes": 387616,
+      "sha256": "7d66f6df69d7ded5aec0d7e9a982e5c0207e9b2f9bb26a6a5df85733e9f22d7a",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "shanghai",
+      "variant": "day",
+      "file": "/assets/cities/shanghai-day.webp",
+      "bytes": 505426,
+      "sha256": "d8a3bf9e4029d9b2cf73b383ca859d885150200ab819e230574a0ef06378f7b7",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "shanghai",
+      "variant": "night",
+      "file": "/assets/cities/shanghai.webp",
+      "bytes": 410066,
+      "sha256": "004db49ced4d1afc07a51316f723103454f6ac86316cbd0c309ffa45cae489ed",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "shenzhen",
+      "variant": "day",
+      "file": "/assets/cities/shenzhen-day.webp",
+      "bytes": 543100,
+      "sha256": "36ef0f93a1c3ff538270a398eb5282d3a8b513a39736cf29130e54e4b3e90eba",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "shenzhen",
+      "variant": "night",
+      "file": "/assets/cities/shenzhen.webp",
+      "bytes": 388976,
+      "sha256": "e74f1d969ce51746a3b569f3db8881ed17deb04d61d7fdb66e54c2fa86e727fe",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "singapore",
+      "variant": "day",
+      "file": "/assets/cities/singapore-day.webp",
+      "bytes": 493802,
+      "sha256": "ad7fa8efef182de288fa2b3544ce1603bde679bcc3cd70e77adca6f6c1cee481",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-13",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "singapore",
+      "variant": "night",
+      "file": "/assets/cities/singapore.webp",
+      "bytes": 401554,
+      "sha256": "7a160af1b04ec427988b14b8b72c5de748a181c0534142ab238ff8c7a2d67f5d",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-13",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "sydney",
+      "variant": "day",
+      "file": "/assets/cities/sydney-day.webp",
+      "bytes": 522988,
+      "sha256": "0cfaddc416367fca833dae48fa17e1b8f9297fd4a629dc67c497957a8fa3f9c3",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-13",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "sydney",
+      "variant": "night",
+      "file": "/assets/cities/sydney.webp",
+      "bytes": 383376,
+      "sha256": "7df41f5287b63f5513b7fb15c56455c4e9abcbf84186e1f87d575e98094fca07",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-13",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "tokyo",
+      "variant": "day",
+      "file": "/assets/cities/tokyo-day.webp",
+      "bytes": 523510,
+      "sha256": "72712ac29a137aac17d84e0bee9e5d6dbe8ea216b701dccd1d8b92316417ea8c",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "tokyo",
+      "variant": "night",
+      "file": "/assets/cities/tokyo.webp",
+      "bytes": 430062,
+      "sha256": "a20cbf905873f409b69a49745de2373349feb8cf357599996e2c86c6da8f8a5d",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "urban-historic",
+      "variant": "day",
+      "file": "/assets/cities/urban-historic-day.webp",
+      "bytes": 507378,
+      "sha256": "085a99b53dcf5ec0a88e70478e8e8ac000d38d54e75562c613ea2d66e91c6ec0",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "urban-historic",
+      "variant": "night",
+      "file": "/assets/cities/urban-historic.webp",
+      "bytes": 348416,
+      "sha256": "9652c9c6d028ba06878d4ae4bcdb10f32f335acda0b7e8f5540d2a6226d65c58",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "urban-modern",
+      "variant": "day",
+      "file": "/assets/cities/urban-modern-day.webp",
+      "bytes": 384426,
+      "sha256": "b8cf56dfa0835f2f137172b376649894e5c4313ac2189ba294a06d93a2ffa2f8",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "urban-modern",
+      "variant": "night",
+      "file": "/assets/cities/urban-modern.webp",
+      "bytes": 359884,
+      "sha256": "32b5451c783dc3a6eebd7f8d3bede6cdfa7af722300c77e05d3927652020531f",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "day",
+      "file": "/assets/cities/amsterdam-day.webp",
+      "bytes": 455860,
+      "sha256": "263430519f58e3f9ab20fa7bd52b00b4481f48a344abcb3b9aa1f8a882806c16",
+      "hasAlpha": true,
+      "id": "amsterdam",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "night",
+      "file": "/assets/cities/amsterdam.webp",
+      "bytes": 344858,
+      "sha256": "a4609cff53b73c76ad7f5e1fa1b09602e6488fef4b1fd1d34aac17a1bee79c9b",
+      "hasAlpha": true,
+      "id": "amsterdam",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "day",
+      "file": "/assets/cities/bangkok-day.webp",
+      "bytes": 480400,
+      "sha256": "e844e80931e011b5866abf05b1473233b3e8fb1858f829e6e382a457f9a3faf3",
+      "hasAlpha": true,
+      "id": "bangkok",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "night",
+      "file": "/assets/cities/bangkok.webp",
+      "bytes": 345466,
+      "sha256": "1b526847095371bfc0f8626e9ed6cf9200630cc6d3c589c3490635b934676cbd",
+      "hasAlpha": true,
+      "id": "bangkok",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "day",
+      "file": "/assets/cities/barcelona-day.webp",
+      "bytes": 557088,
+      "sha256": "34f1e9714e4d41d8685b57e086bafadd9a7fe0d0fe947fbfc665d07ca7d6e5ce",
+      "hasAlpha": true,
+      "id": "barcelona",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "night",
+      "file": "/assets/cities/barcelona.webp",
+      "bytes": 421812,
+      "sha256": "0b9e76e55271f619c00959ebe9b301e173c81d251a63551b93170abac1395a7b",
+      "hasAlpha": true,
+      "id": "barcelona",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "day",
+      "file": "/assets/cities/berlin-day.webp",
+      "bytes": 385768,
+      "sha256": "a9ef6fe5dc58142c459d5831a051f82b9d97175e7f3db4cd57b5a97bad0c4e1c",
+      "hasAlpha": true,
+      "id": "berlin",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "night",
+      "file": "/assets/cities/berlin.webp",
+      "bytes": 295410,
+      "sha256": "ce6612e6e0a74ba8b0b175716f26e8af27cb854aea87f474e517d3b7324118e2",
+      "hasAlpha": true,
+      "id": "berlin",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "day",
+      "file": "/assets/cities/buenos-aires-day.webp",
+      "bytes": 535414,
+      "sha256": "8101ba85a68193816558784f89cab6b6c5e9456f591b6108464d6095fcfe4960",
+      "hasAlpha": true,
+      "id": "buenos-aires",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "night",
+      "file": "/assets/cities/buenos-aires.webp",
+      "bytes": 407194,
+      "sha256": "45e9fb0f805161c0bbb22c65ccb13fd12caa43021439be6e3fd78f93ec7d1b3e",
+      "hasAlpha": true,
+      "id": "buenos-aires",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "day",
+      "file": "/assets/cities/cairo-day.webp",
+      "bytes": 492910,
+      "sha256": "46fc723111b8676aee0742122d52257ff9c39ffb6ea01744a6b282ec430c5db3",
+      "hasAlpha": true,
+      "id": "cairo",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "night",
+      "file": "/assets/cities/cairo.webp",
+      "bytes": 368998,
+      "sha256": "4d6d94c5baecfdf2dc7ad966abe7e29fd14d89cbb2c8ca2277725e11b188cb48",
+      "hasAlpha": true,
+      "id": "cairo",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "day",
+      "file": "/assets/cities/cape-town-day.webp",
+      "bytes": 513318,
+      "sha256": "ce40d5c72fb30804044c5e425ee717825b399d4041d09c52efef7981f80f9269",
+      "hasAlpha": true,
+      "id": "cape-town",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "night",
+      "file": "/assets/cities/cape-town.webp",
+      "bytes": 368072,
+      "sha256": "5163f6644ad88a24a479a89ac482c8dced021ad19b17888e05cc2e4dbf883598",
+      "hasAlpha": true,
+      "id": "cape-town",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "day",
+      "file": "/assets/cities/dubai-day.webp",
+      "bytes": 249778,
+      "sha256": "0723d8d219e751012e3742f644ddccf6de2e90d2c442915ddcb8c58623228ef9",
+      "hasAlpha": true,
+      "id": "dubai",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "night",
+      "file": "/assets/cities/dubai.webp",
+      "bytes": 239518,
+      "sha256": "be37c2f775c088da22d6ad153c84a8ec331f7802098b08d9028ddd37f54e1bd3",
+      "hasAlpha": true,
+      "id": "dubai",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "day",
+      "file": "/assets/cities/helsinki-day.webp",
+      "bytes": 427508,
+      "sha256": "167511a5304880ed625a57ca9e66fc7a5b44fbdfd7414d71be823eace63d386a",
+      "hasAlpha": true,
+      "id": "helsinki",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "night",
+      "file": "/assets/cities/helsinki.webp",
+      "bytes": 326742,
+      "sha256": "e5bc0f1c7bdbe7e17145ad64fa6bf6bdb0fe6cf0298fccc14842ad9f05358bd9",
+      "hasAlpha": true,
+      "id": "helsinki",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "day",
+      "file": "/assets/cities/istanbul-day.webp",
+      "bytes": 477770,
+      "sha256": "9fa3468ff394ee8fd0f56857586965cc11e574f238fcdd8150a92e6303f525f4",
+      "hasAlpha": true,
+      "id": "istanbul",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "night",
+      "file": "/assets/cities/istanbul.webp",
+      "bytes": 337452,
+      "sha256": "e5ba81cf87ac7259e9a6da1bfd0dee3df1fbb49177b7d11f5cccc84aae638db7",
+      "hasAlpha": true,
+      "id": "istanbul",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "day",
+      "file": "/assets/cities/mexico-city-day.webp",
+      "bytes": 505240,
+      "sha256": "71af774cd2bafa353a05030a6543a0d53b04e90499324e929dab21e4272be9c6",
+      "hasAlpha": true,
+      "id": "mexico-city",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "night",
+      "file": "/assets/cities/mexico-city.webp",
+      "bytes": 387442,
+      "sha256": "e10ced73087686ae4ff5c7872ae0259351670b62f192c0bcff4357084bfe4d76",
+      "hasAlpha": true,
+      "id": "mexico-city",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "day",
+      "file": "/assets/cities/mumbai-day.webp",
+      "bytes": 466696,
+      "sha256": "b9b49d6a9bf7d76a0450b8cedc01d9229847bfc2643d934634b645ab6dff640e",
+      "hasAlpha": true,
+      "id": "mumbai",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "night",
+      "file": "/assets/cities/mumbai.webp",
+      "bytes": 333178,
+      "sha256": "168d24177f5bb29dbac2148c73229f77ef87a87ed1d3f99b9cbfddb64b34f2c3",
+      "hasAlpha": true,
+      "id": "mumbai",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "day",
+      "file": "/assets/cities/rome-day.webp",
+      "bytes": 430782,
+      "sha256": "885ca37da2f25f633f12e73c54609b91f338e519796bc6afb3926b1534ae9fc3",
+      "hasAlpha": true,
+      "id": "rome",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "night",
+      "file": "/assets/cities/rome.webp",
+      "bytes": 316116,
+      "sha256": "36081bf4efdb9793f6c93c0aa7a5b2ab4b7e28857754d3c313ff93b596f37183",
+      "hasAlpha": true,
+      "id": "rome",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "day",
+      "file": "/assets/cities/sao-paulo-day.webp",
+      "bytes": 524492,
+      "sha256": "5a0fb4903ebb01de86fdf62e8ddac6a59f6c43bd75f04c949904f8bd7157e1e6",
+      "hasAlpha": true,
+      "id": "sao-paulo",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "night",
+      "file": "/assets/cities/sao-paulo.webp",
+      "bytes": 406340,
+      "sha256": "7850ec97c52a8a6fe4487531de27726204f6e354ac70c1c43655750432b97ca9",
+      "hasAlpha": true,
+      "id": "sao-paulo",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "day",
+      "file": "/assets/cities/seoul-day.webp",
+      "bytes": 345110,
+      "sha256": "fc052b79948b4151d0174c72b58bdab54924346f79bde459cd92d16e2da75d2d",
+      "hasAlpha": true,
+      "id": "seoul",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "night",
+      "file": "/assets/cities/seoul.webp",
+      "bytes": 300174,
+      "sha256": "28bbc2a84640e74768b173c12b27e33c25f4300401e1eaa826084240e506d4da",
+      "hasAlpha": true,
+      "id": "seoul",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "day",
+      "file": "/assets/cities/toronto-day.webp",
+      "bytes": 388930,
+      "sha256": "7536f6bc9234ac9a013b4a3eb9f1303c521db2a3094d426437350023666b60da",
+      "hasAlpha": true,
+      "id": "toronto",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "variant": "night",
+      "file": "/assets/cities/toronto.webp",
+      "bytes": 350994,
+      "sha256": "6ffe1637f3d8ee5a9999f55d1ce856c6c7c647e909c6221a439ebaa12ab5e11c",
+      "hasAlpha": true,
+      "id": "toronto",
+      "generatedOn": "2026-10-14",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "taipei",
+      "variant": "day",
+      "file": "/assets/cities/taipei-day.webp",
+      "bytes": 334610,
+      "sha256": "00e2b0a193cb6f74ac26ae7908f80fa39285531a7509b64f389c3959ae59fbae",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "taipei",
+      "variant": "night",
+      "file": "/assets/cities/taipei.webp",
+      "bytes": 300662,
+      "sha256": "d2ec45e29fb9d6028682a154cba06063c83d662124114d501e90d6427aa22f09",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "kuala-lumpur",
+      "variant": "day",
+      "file": "/assets/cities/kuala-lumpur-day.webp",
+      "bytes": 429038,
+      "sha256": "bfc9cb37807a8d890caa64adbfb1081a8518c2d35b4c12fe8c3fde7c8b360c44",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "kuala-lumpur",
+      "variant": "night",
+      "file": "/assets/cities/kuala-lumpur.webp",
+      "bytes": 338970,
+      "sha256": "5190b954335a4b9fc432e96b111f88397ad4a961fcd9260903ff37be05846d9c",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "hanoi",
+      "variant": "day",
+      "file": "/assets/cities/hanoi-day.webp",
+      "bytes": 559728,
+      "sha256": "556676f8b93a08978d100dc1c07b046e398d5be2bd5665d86126b40b5450080b",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "hanoi",
+      "variant": "night",
+      "file": "/assets/cities/hanoi.webp",
+      "bytes": 384894,
+      "sha256": "d077f7ead509ec987246e4254808d929bf3274d1f96973c753d4c7cfb5dd2311",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "jakarta",
+      "variant": "day",
+      "file": "/assets/cities/jakarta-day.webp",
+      "bytes": 486042,
+      "sha256": "824503c6002b99f29289e5218146e5364a6b3a9c9926a5b6493d12883382cdd2",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "jakarta",
+      "variant": "night",
+      "file": "/assets/cities/jakarta.webp",
+      "bytes": 351822,
+      "sha256": "2600cccaddb23f37ad431b74770bc3474b680e228c3dcf7c333ab566a2427979",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "manila",
+      "variant": "day",
+      "file": "/assets/cities/manila-day.webp",
+      "bytes": 616070,
+      "sha256": "43e41051a5ba2ead67f787b1efe33aa890ed8d531834928bf2983bedcb4602f7",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "manila",
+      "variant": "night",
+      "file": "/assets/cities/manila.webp",
+      "bytes": 464410,
+      "sha256": "5ed8a375258e56e136157d066cdbf5fdbf5501c2605423f4481a1e9cee59b3b3",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "nanjing",
+      "variant": "day",
+      "file": "/assets/cities/nanjing-day.webp",
+      "bytes": 254936,
+      "sha256": "2dec777953f129f6349b2870df627925dbd6a9d55d5cb09cc458bcb9f7940d94",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "nanjing",
+      "variant": "night",
+      "file": "/assets/cities/nanjing.webp",
+      "bytes": 233318,
+      "sha256": "e25bd97d8cc7ae78f36d41b6516f5c54a53a41dcbd6c333248cfcdba02acbf9b",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "suzhou",
+      "variant": "day",
+      "file": "/assets/cities/suzhou-day.webp",
+      "bytes": 263134,
+      "sha256": "241b38046fe8c9ed07d6946997e3b0f5871652140c55e469661f074d4e21824b",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "suzhou",
+      "variant": "night",
+      "file": "/assets/cities/suzhou.webp",
+      "bytes": 242894,
+      "sha256": "df01fb49a732a8487ebdaca8a49f0bb9b7ca957539a367e0db3b2346affe936c",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "shenyang",
+      "variant": "day",
+      "file": "/assets/cities/shenyang-day.webp",
+      "bytes": 299820,
+      "sha256": "8819e8b59674b706a43bcf0bd96a5806e3d2e234efb0c4f9dda0d63edde3ac0e",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "shenyang",
+      "variant": "night",
+      "file": "/assets/cities/shenyang.webp",
+      "bytes": 261208,
+      "sha256": "677c868ce62252fbc4ba802fa92b55833c198538e507451c110da42a60602b15",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "harbin",
+      "variant": "day",
+      "file": "/assets/cities/harbin-day.webp",
+      "bytes": 257516,
+      "sha256": "3070ddde624387f1b4703034a11d67701729108290fd422f6502aeb47f80acf0",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "harbin",
+      "variant": "night",
+      "file": "/assets/cities/harbin.webp",
+      "bytes": 237600,
+      "sha256": "d3a8a3e3ba02c9803c09bceb30d34047ecd87172c9346488f7230f22fc20eb33",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "edinburgh",
+      "variant": "day",
+      "file": "/assets/cities/edinburgh-day.webp",
+      "bytes": 498002,
+      "sha256": "9d1dd838d053c4b751ff2143815892db184cfb89e3daf15b4a20851f0479d87e",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "edinburgh",
+      "variant": "night",
+      "file": "/assets/cities/edinburgh.webp",
+      "bytes": 365850,
+      "sha256": "92a53e77d36c6e2f27da880cb0b7219538562c3c31011993480e61f57c95bd6a",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "manchester",
+      "variant": "day",
+      "file": "/assets/cities/manchester-day.webp",
+      "bytes": 484870,
+      "sha256": "3212eb1cdc8df8c14b393e6ea43b63de00f4ee36ebe34a1daa64b218e6310c22",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "manchester",
+      "variant": "night",
+      "file": "/assets/cities/manchester.webp",
+      "bytes": 355550,
+      "sha256": "09de0e9dd7053f60fa98b31206e0eb2e6726226b65525b364643729d88ad451d",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "los-angeles",
+      "variant": "day",
+      "file": "/assets/cities/los-angeles-day.webp",
+      "bytes": 448646,
+      "sha256": "81131f38a547b1bdcec47bee2c79404e9923c26aa79ccb98950b3716df4f7c24",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "los-angeles",
+      "variant": "night",
+      "file": "/assets/cities/los-angeles.webp",
+      "bytes": 358258,
+      "sha256": "9b5e7fd5bb4f322ad0018072d2637636f323b7827d241a948dc4f19900b4416b",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "chicago",
+      "variant": "day",
+      "file": "/assets/cities/chicago-day.webp",
+      "bytes": 454368,
+      "sha256": "8650979c37170b5f12a1c13ea90b91c00c9b097cb17fd3598bc9ee16f2ca06d1",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "chicago",
+      "variant": "night",
+      "file": "/assets/cities/chicago.webp",
+      "bytes": 378892,
+      "sha256": "3e01cf7cdb66bb8a44182353fc8c3e9e28be1514e62eaa995da854f30eb97239",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "boston",
+      "variant": "day",
+      "file": "/assets/cities/boston-day.webp",
+      "bytes": 452112,
+      "sha256": "f3053ef38b2419e50dc87852d23790481f3ac23213faf384ac7ce0de1561f668",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "boston",
+      "variant": "night",
+      "file": "/assets/cities/boston.webp",
+      "bytes": 375200,
+      "sha256": "b1cbaf140ba5373fb3d22a418538daa7b324e81284668cead8c19bc4ad8b3684",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "lisbon",
+      "variant": "day",
+      "file": "/assets/cities/lisbon-day.webp",
+      "bytes": 490024,
+      "sha256": "4e45663faeb7c8195a4ebda0b522596c10dff0bc7078c11c7a7e133d1416a2d8",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "lisbon",
+      "variant": "night",
+      "file": "/assets/cities/lisbon.webp",
+      "bytes": 344018,
+      "sha256": "0c8c9ba342dddc110cdb86e2d7fc5a3f67545934193a7953233dd5169479d2fb",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "athens",
+      "variant": "day",
+      "file": "/assets/cities/athens-day.webp",
+      "bytes": 498584,
+      "sha256": "3da5450957ce623c9f0c6e91f566137370ef241089a8914fe3d11c6d06203f4f",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "athens",
+      "variant": "night",
+      "file": "/assets/cities/athens.webp",
+      "bytes": 337632,
+      "sha256": "29006f441bf7b2ecfece50d18cb473db9b26f194c725be6ccf73b7f3ad7261a4",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "auckland",
+      "variant": "day",
+      "file": "/assets/cities/auckland-day.webp",
+      "bytes": 364580,
+      "sha256": "659079bf151e04ee45d3b00f7fe357cbbe1ea35a71efb1e743c567102963d915",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "auckland",
+      "variant": "night",
+      "file": "/assets/cities/auckland.webp",
+      "bytes": 325764,
+      "sha256": "534f5f687e613cc30eb94672e60ea827c605ddb070d1635f387c9be90c76f522",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "huaian",
+      "variant": "day",
+      "file": "/assets/cities/huaian-day.webp",
+      "bytes": 474488,
+      "sha256": "17c5c29c26d4d9a660856c3ea511505aff4343d326deafd0b0e6aa1254e785dc",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    },
+    {
+      "id": "huaian",
+      "variant": "night",
+      "file": "/assets/cities/huaian.webp",
+      "bytes": 350674,
+      "sha256": "77f514998741032335086f38a9f5cd1ea7520b0e57d8637e4e924940f1bdfea7",
+      "hasAlpha": true,
+      "generatedOn": "2026-10-15",
+      "presentation": "floating-city"
+    }
+  ],
+  "updatedOn": "2026-10-15",
+  "expansion": {
+    "date": "2026-10-15",
+    "cityCount": 12,
+    "assetCount": 24,
+    "totalBytes": 8582776,
+    "generationRecords": "docs/assets/expansion-47/manifest.json",
+    "mode": "Built-in image_gen.imagegen; no API or CLI image generation",
+    "encoding": "Sharp contain resize/encode only; 1672x941 WebP quality 88, alphaQuality 100, effort 6",
+    "review": "Day/night imagery was visually reviewed and generated with matching composition. Generative lighting edits may introduce small silhouette/detail variations; pixel-identical alignment is not guaranteed."
+  },
+  "expansions": [
+    {
+      "date": "2026-10-14",
+      "cityCount": 16,
+      "assetCount": 32,
+      "totalBytes": 12786830,
+      "generationRecords": "docs/assets/world-floating-30",
+      "mode": "Built-in image_gen.imagegen; no API or CLI image generation",
+      "encoding": "Sharp resize/encode only; WebP quality88 alphaQuality100 effort6",
+      "review": "All final day/night pairs visually inspected; original PNGs and full prompts retained. Day/night generation is not guaranteed pixel-identical."
+    },
+    {
+      "date": "2026-10-15",
+      "cityCount": 12,
+      "assetCount": 24,
+      "totalBytes": 8582776,
+      "generationRecords": "docs/assets/expansion-47/manifest.json",
+      "mode": "Built-in image_gen.imagegen; no API or CLI image generation",
+      "encoding": "Sharp contain resize/encode only; 1672x941 WebP quality 88, alphaQuality 100, effort 6",
+      "review": "Day/night imagery was visually reviewed and generated with matching composition. Generative lighting edits may introduce small silhouette/detail variations; pixel-identical alignment is not guaranteed."
+    }
+  ]
+}
