@@ -1,47 +1,39 @@
 # MySkyWish (灵感星球)
 
-> Official site guide for MySkyWish (灵感星球): an open-source interactive 3D web experience and casual browser game spanning 234 cities worldwide, where visitors release glowing sky lanterns carrying wishes and reply to strangers across the globe. Built by Bryce Yu (野生Bryce).
+> Product and technical guide for MySkyWish (灵感星球): an open-source interactive 3D web experience spanning 234 cities worldwide, where visitors explore 3D night cities, release glowing sky lanterns carrying wishes, and reply to strangers across the globe.
 
 ## Overview
 
 - Name: MySkyWish (Chinese: 灵感星球)
-- Official Web Game: https://myskywish.com/
-- 3D City Atlas (234 cities): https://myskywish.com/city-3d
+- Live Web Experience: https://myskywish.com/
+- 3D City Directory (234 cities): https://myskywish.com/city-3d
 - 60-Second Short Film (GitHub Pages): https://bryceyuuu.github.io/myskywish/
 - Open-Source Repository (GNU AGPL-3.0-only): https://github.com/BryceYuuu/myskywish
-- Creator: Bryce Yu (野生Bryce / Humanpatch)
 
-## What Players Can Do
+## Core Experience
 
-- Spin a 3D night globe with real-time day/night lighting and enter any of 234 procedural 3D cities (including Nanjing, Shanghai, Beijing, Edinburgh, Tokyo, New York, Paris, London, Sydney, and more).
-- Release a glowing 3D paper sky lantern carrying an unspoken wish or creative idea into a city's night sky.
-- Click floating lanterns released by other visitors, read their wishes, and leave replies.
-- Explore trending lights at https://myskywish.com/explore.
+- Explore an interactive 3D Earth with real-time day/night lighting and enter any of 234 3D cities (88 Greater China cities and 146 international cities, including Nanjing, Hangzhou, Yangzhou, Shanghai, Beijing, Edinburgh, Tokyo, New York, Paris, London, and Sydney).
+- Release a glowing 3D paper sky lantern carrying a wish into a city's night sky.
+- Open drifting lanterns released by other visitors and leave replies.
+- Browse community guidelines at https://myskywish.com/guidelines and privacy boundaries at https://myskywish.com/privacy.
 
 ## Technical Architecture
 
 - Framework: Next.js App Router, React, TypeScript
 - 3D & Maps: Three.js, React Three Fiber, MapLibre GL JS, OpenStreetMap data, Mapzen Terrain elevation tiles
 - Custom Binary Codecs:
-  - `C3D1`: compact quantized map bundle format grouping path lengths, coordinates, and building attributes before compression
-  - `DEM1`: lossless 16-bit delta-encoded terrain heightfield codec
-  - Narrow-strip RGBA8 texture codec
-- Performance: Dedicated Web Worker (`city-geometry.worker.ts`) with `OffscreenCanvas` ground painting, 24 MiB versioned client asset cache (4 MiB per-file budget), adaptive mobile resolution, and 2D floating-city fallback
-- Handcrafted Landmarks: Bespoke modules layered onto procedural streets (e.g., Nanjing Qinhuai River painted boats and waterfront, Edinburgh Princes Street facades, Shanghai Huangpu River reflections)
-- Backend: Local-first SQLite demo mode (`.data/demo.sqlite`) and Supabase Postgres live production mode
-
-## Creator Profiles
-
-- GitHub: https://github.com/BryceYuuu
-- YouTube (野生Bryce): https://www.youtube.com/@humanpatch3
-- X (Twitter): https://x.com/humanpatch_
-- Threads: https://www.threads.com/@bryceyzy
-- Dev.to: https://dev.to/humanpatch
-- Hashnode: https://bryceyu.hashnode.dev/
-- Product Hunt: https://www.producthunt.com/@bryce_yu
+  - `C3D1` (`scripts/pack-city-maps.ts`): compact quantized map bundle format grouping path lengths, coordinates, and building attributes before gzip compression
+  - `DEM1` (`src/lib/city-terrain-codec.ts`): lossless 16-bit delta-encoded terrain heightfield codec (236 terrain files, 26.81 MiB total, 102.7 KiB median)
+  - Narrow-strip RGBA8 surface texture codec (`src/lib/city-texture-codec.ts`)
+- Runtime Performance:
+  - Dedicated geometry Web Worker (`src/components/city3d/city-geometry.worker.ts`) with `OffscreenCanvas` ground painting where supported
+  - Versioned client asset cache (`src/lib/city-cache.ts`): 24 MiB total budget, 4 MiB max per file, up to 6 cached cities plus shared material
+  - Adaptive mobile resolution controls and 2D floating-city fallback
+- Handcrafted Landmarks: Bespoke city districts and landmarks layered onto procedural street grids (e.g., Nanjing Qinhuai River boats and waterfront, Hangzhou West Lake, Edinburgh Princes Street, Shanghai Huangpu reflections)
+- Backend: Local SQLite demo mode (`.data/demo.sqlite`) and Supabase Postgres live production mode
 
 ## Machine-Readable Endpoints
 
-- Sitemap (239+ URLs including all 234 3D cities): https://myskywish.com/sitemap.xml
+- Sitemap: https://myskywish.com/sitemap.xml
 - Robots: https://myskywish.com/robots.txt
-- Structured Data: Embedded JSON-LD (`WebSite`, `VideoGame`, `SoftwareSourceCode`, `WebPage`, `City`) across https://myskywish.com/ and `/city-3d/*`
+- Structured Data: Embedded JSON-LD (`WebSite`, `VideoGame`, `WebApplication`, `SoftwareSourceCode`, `WebPage`, `City`) on public pages

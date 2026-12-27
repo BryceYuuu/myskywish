@@ -11,9 +11,19 @@
 Choose one of 234 cities, write a wish and send it into the night sky on a lantern.  
 Or open a lantern drifting by and leave a few words for the stranger who lit it.
 
-**[去放一盏灯 · Release a lantern ↗](https://myskywish.com/)**　 ·　[探索城市 · Explore cities](https://myskywish.com/city-3d)
+**[去放一盏灯 · Play MySkyWish ↗](https://myskywish.com/)**　 ·　[234 城目录 · City Atlas](https://myskywish.com/city-3d)　 ·　[60 秒短片 · Short Film](https://bryceyuuu.github.io/myskywish/)　 ·　[English README](README.en.md)
+
+[![观看 60 秒短片 · Watch the 60-second MySkyWish film](docs/media/poster.jpg)](https://bryceyuuu.github.io/myskywish/)
 
 </div>
+
+---
+
+## 实机画面 · In-game captures
+
+### 放飞孔明灯 · Sky lantern
+
+[![在 3D 城市夜空放飞孔明灯 · Releasing a glowing sky lantern](docs/media/lantern.webp)](https://myskywish.com/)
 
 ### 南京 · Nanjing
 
@@ -40,6 +50,23 @@ At sunset, a little boat crosses the reflection of the entire Shanghai skyline.
 
 ---
 
+## 规模与可复现资源指标 · Scale & reproducible metrics
+
+以下数据全部来自当前仓库文件与运行时预算配置，可在本地克隆后直接复验：
+
+| 指标 · Metric | 实测值 · Measured value | 源码 / 复验方式 · Source / Repro |
+| :--- | :--- | :--- |
+| 3D 城市覆盖 · 3D cities | **234 座**（大中华区 88 座 + 海外 146 座） | [city3d-catalog.json](src/lib/city3d-catalog.json) |
+| 原始城市矢量 JSON · Raw city JSON | 236 文件，总计 520.66 MiB，中位数 **2,459.7 KiB**/城 | `public/assets/city3d/*.json` |
+| `C3D1` 无损二进制打包 · Lossless map pack | 构建期自动压缩并做无损回环校验 | 运行 `npx tsx scripts/pack-city-maps.ts --compare` 输出全量压缩对比 |
+| `DEM1` 无损地形高度场 · Terrain heightfield | 236 文件，总计 26.81 MiB，中位数 **102.7 KiB**/城（10.5–512.0 KiB） | [city-terrain-codec.ts](src/lib/city-terrain-codec.ts) |
+| 地表掩码与街巷二进制 · Surfaces & lanes | 地表 233 文件（中位数 **367.6 KiB**），街巷 226 文件（中位数 **3.8 KiB**） | `public/assets/city3d/surfaces/`、`lanes/` |
+| 城市夜景首屏海报 · City posters (WebP) | 472 张（横/竖屏），中位数 **67.2 KiB**；雪夜海报 470 张，中位数 **46.1 KiB** | `public/assets/city3d/posters/`、`snow-night/` |
+| 客户端版本化缓存预算 · Client cache budget | 总上限 **24 MiB**、单文件上限 **4 MiB**、最多 6 城 + 共享材质、600 ms 本地读取兜底 | [city-cache.ts](src/lib/city-cache.ts) |
+| 几何构建线程 · Geometry worker | 独立 Web Worker 分批 Transferable 传递 + `OffscreenCanvas` 离屏绘制地表 | [city-geometry.worker.ts](src/components/city3d/city-geometry.worker.ts) |
+
+---
+
 ## 从地图到城市 · How a city comes to life
 
 MySkyWish 使用 Next.js App Router、React 和 TypeScript。Three.js、React Three Fiber 和 MapLibre GL JS 负责呈现地球、地图和城市。想从一艘船读懂这套系统，可以先看看[南京画舫](src/components/city3d/nanjing/boats.tsx)。
@@ -48,9 +75,9 @@ MySkyWish uses the Next.js App Router, React and TypeScript. Three.js, React Thr
 
 ### 01　取景 · Framing the city
 
-[城市目录](src/lib/city3d-catalog.json)记录了 234 座城市的中心坐标、地形采样网格和地标。[开场构图](src/components/city3d/opening-composition.ts)决定了进入每座城市时，镜头对准哪里。
+[城市目录](src/lib/city3d-catalog.json)记录了 234 座城市的中心坐标（`[latitude, longitude]`）、地形采样网格和地标。[开场构图](src/components/city3d/opening-composition.ts)决定了进入每座城市时，镜头对准哪里。
 
-The [city catalog](src/lib/city3d-catalog.json) defines the center, terrain sampling grid and landmarks for each of the 234 cities. The [opening camera composition](src/components/city3d/opening-composition.ts) determines what you see when you arrive.
+The [city catalog](src/lib/city3d-catalog.json) defines the center (`[latitude, longitude]`), terrain sampling grid and landmarks for each of the 234 cities. The [opening camera composition](src/components/city3d/opening-composition.ts) determines what you see when you arrive.
 
 ### 02　地图与地形 · Maps and terrain
 
@@ -108,13 +135,14 @@ Open the [local homepage](http://127.0.0.1:3002) or go straight to [Nanjing](htt
 
 ## 构建与验证 · Build and test
 
-先停止开发服务器，腾出 3002 端口。以下命令依次检查类型、运行测试、生成城市报告、构建并启动应用。
+先停止开发服务器，腾出 3002 端口。以下命令依次检查类型、运行测试、对比 `C3D1` 压缩率、生成城市报告、构建并启动应用。
 
-Stop the development server to free port 3002. These commands check types, run tests, generate the city report, build the app and start it.
+Stop the development server to free port 3002. These commands check types, run tests, measure `C3D1` compression savings, generate the city report, build the app and start it.
 
 ```sh
 npm run typecheck
 npm test
+npx tsx scripts/pack-city-maps.ts --compare
 npm run report:city3d
 npm run build
 npm start -- --port 3002
@@ -140,9 +168,9 @@ console.table(performance.getEntriesByType('measure')
 
 ### 正式环境 · Live configuration
 
-参照[环境变量模板](.env.example)设置 `APP_MODE=live`，配置自己的 Supabase 项目和 HTTPS 站点地址。按顺序应用[数据库迁移](supabase/migrations/)，再运行 `npm run setup:check` 检查配置。邮件、验证码和机器审核需要单独接入。
+参照[环境变量模板](.env.example)设置 `APP_MODE=live`，配置自己的 Supabase 项目和 HTTPS 站点地址。按顺序应用[数据库迁移](supabase/migrations/)，再运行 `npm run setup:check` 检查配置。邮件、验证码和机器审核需要单独接入。如需搜索引擎站长验证，可通过可选环境变量 `GOOGLE_SITE_VERIFICATION` 与 `BING_SITE_VERIFICATION` 配置。
 
-Use the [environment template](.env.example) to set `APP_MODE=live`, connect your own Supabase project and specify your HTTPS origin. Apply the [database migrations](supabase/migrations/) in order, then run `npm run setup:check`. Configure email, verification challenges and automated moderation separately.
+Use the [environment template](.env.example) to set `APP_MODE=live`, connect your own Supabase project and specify your HTTPS origin. Apply the [database migrations](supabase/migrations/) in order, then run `npm run setup:check`. Configure email, verification challenges and automated moderation separately. Optional search engine verification tokens can be supplied via `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION`.
 
 请勿将密钥、真实用户数据、日志或数据库快照提交到 Git。
 
@@ -156,11 +184,11 @@ City assets load from the same origin by default. Before enabling your own CDN, 
 
 ## 作者与许可 · Author and license
 
-**[Bryce Yu（野生Bryce）](https://github.com/BryceYuuu)** · [灵感星球官网 · Play MySkyWish](https://myskywish.com/) · [YouTube](https://www.youtube.com/@humanpatch3) · [X](https://x.com/humanpatch_) · [Threads](https://www.threads.com/@bryceyzy)
+**[Bryce Yu](https://github.com/BryceYuuu)** · [MySkyWish 官网](https://myskywish.com/) · [60 秒短片](https://bryceyuuu.github.io/myskywish/)
 
 原创程序代码采用 [GNU AGPL-3.0-only](LICENSE)。如果你修改程序并作为网络服务提供给用户，请在界面显著位置向这些用户免费提供运行版本的对应源码。构建时设置 `NEXT_PUBLIC_SOURCE_URL`，让导航栏的 GitHub 入口指向实际部署版本的源码。
 
-Original code is released under [GNU AGPL-3.0-only](LICENSE). If you run a modified version as a network service, prominently offer its users the corresponding source at no charge. Set `NEXT_PUBLIC_SOURCE_URL` at build time so the GitHub link in the navigation points to the source for your deployed version.
+Original code is released under [GNU AGPL-3.0-only](LICENSE). If you run a modified version as a network service, prominently offer its users the corresponding source at no charge. Set `NEXT_PUBLIC_SOURCE_URL` at build time so the GitHub link in the navigation points to the source for your running version.
 
 地图、字体、音频、美术、影片和品牌分别适用[素材与第三方说明](THIRD_PARTY.md)。欢迎提交 Issue 或 Pull Request，请先移除个人信息和凭据。
 

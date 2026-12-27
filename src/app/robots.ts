@@ -1,13 +1,18 @@
 import type { MetadataRoute } from 'next';
+import { siteOriginString } from '@/lib/geo-metadata';
 
 export default function robots(): MetadataRoute.Robots {
-  const origin = (process.env.APP_ORIGIN || 'https://myskywish.com').replace(/\/+$/, '');
+  const origin = siteOriginString();
   return {
     rules: [
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin', '/my', '/api/', '/design-preview'],
+        disallow: ['/api/', '/admin', '/my', '/design-preview'],
+      },
+      {
+        userAgent: ['GPTBot', 'ClaudeBot', 'CCBot'],
+        disallow: '/',
       },
     ],
     sitemap: `${origin}/sitemap.xml`,
