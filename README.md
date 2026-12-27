@@ -156,7 +156,7 @@ City assets load from the same origin by default. Before enabling your own CDN, 
 
 ## 作者与许可 · Author and license
 
-**[Bryce Yu](https://github.com/BryceYuuu)**　·　[灵感星球官网 · Play MySkyWish](https://myskywish.com/)
+**[Bryce Yu（野生Bryce）](https://github.com/BryceYuuu)** · [灵感星球官网 · Play MySkyWish](https://myskywish.com/) · [YouTube](https://www.youtube.com/@humanpatch3) · [X](https://x.com/humanpatch_) · [Threads](https://www.threads.com/@bryceyzy)
 
 原创程序代码采用 [GNU AGPL-3.0-only](LICENSE)。如果你修改程序并作为网络服务提供给用户，请在界面显著位置向这些用户免费提供运行版本的对应源码。构建时设置 `NEXT_PUBLIC_SOURCE_URL`，让导航栏的 GitHub 入口指向实际部署版本的源码。
 

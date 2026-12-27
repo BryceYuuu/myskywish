@@ -57,7 +57,7 @@ For a live deployment use your own Supabase project, apply the [migrations](supa
 
 ## Author and license
 
-Created by **[Bryce Yu](https://github.com/BryceYuuu)** · [Play MySkyWish](https://myskywish.com/)
+Created by **[Bryce Yu (野生Bryce)](https://github.com/BryceYuuu)** · [Play MySkyWish](https://myskywish.com/) · [YouTube](https://www.youtube.com/@humanpatch3) · [X](https://x.com/humanpatch_) · [Threads](https://www.threads.com/@bryceyzy)
 
 Original code is released under [AGPL-3.0-only](LICENSE). If you operate a modified version over a network, prominently offer its users the corresponding source at no charge. Set `NEXT_PUBLIC_SOURCE_URL` at build time to point the navigation link at the source for your running version. [Branding, media, fonts and third-party data](THIRD_PARTY.md) have separate terms.
 

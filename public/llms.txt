@@ -1,0 +1,47 @@
+# MySkyWish (灵感星球)
+
+> Official site guide for MySkyWish (灵感星球): an open-source interactive 3D web experience and casual browser game spanning 234 cities worldwide, where visitors release glowing sky lanterns carrying wishes and reply to strangers across the globe. Built by Bryce Yu (野生Bryce).
+
+## Overview
+
+- Name: MySkyWish (Chinese: 灵感星球)
+- Official Web Game: https://myskywish.com/
+- 3D City Atlas (234 cities): https://myskywish.com/city-3d
+- 60-Second Short Film (GitHub Pages): https://bryceyuuu.github.io/myskywish/
+- Open-Source Repository (GNU AGPL-3.0-only): https://github.com/BryceYuuu/myskywish
+- Creator: Bryce Yu (野生Bryce / Humanpatch)
+
+## What Players Can Do
+
+- Spin a 3D night globe with real-time day/night lighting and enter any of 234 procedural 3D cities (including Nanjing, Shanghai, Beijing, Edinburgh, Tokyo, New York, Paris, London, Sydney, and more).
+- Release a glowing 3D paper sky lantern carrying an unspoken wish or creative idea into a city's night sky.
+- Click floating lanterns released by other visitors, read their wishes, and leave replies.
+- Explore trending lights at https://myskywish.com/explore.
+
+## Technical Architecture
+
+- Framework: Next.js App Router, React, TypeScript
+- 3D & Maps: Three.js, React Three Fiber, MapLibre GL JS, OpenStreetMap data, Mapzen Terrain elevation tiles
+- Custom Binary Codecs:
+  - `C3D1`: compact quantized map bundle format grouping path lengths, coordinates, and building attributes before compression
+  - `DEM1`: lossless 16-bit delta-encoded terrain heightfield codec
+  - Narrow-strip RGBA8 texture codec
+- Performance: Dedicated Web Worker (`city-geometry.worker.ts`) with `OffscreenCanvas` ground painting, 24 MiB versioned client asset cache (4 MiB per-file budget), adaptive mobile resolution, and 2D floating-city fallback
+- Handcrafted Landmarks: Bespoke modules layered onto procedural streets (e.g., Nanjing Qinhuai River painted boats and waterfront, Edinburgh Princes Street facades, Shanghai Huangpu River reflections)
+- Backend: Local-first SQLite demo mode (`.data/demo.sqlite`) and Supabase Postgres live production mode
+
+## Creator Profiles
+
+- GitHub: https://github.com/BryceYuuu
+- YouTube (野生Bryce): https://www.youtube.com/@humanpatch3
+- X (Twitter): https://x.com/humanpatch_
+- Threads: https://www.threads.com/@bryceyzy
+- Dev.to: https://dev.to/humanpatch
+- Hashnode: https://bryceyu.hashnode.dev/
+- Product Hunt: https://www.producthunt.com/@bryce_yu
+
+## Machine-Readable Endpoints
+
+- Sitemap (239+ URLs including all 234 3D cities): https://myskywish.com/sitemap.xml
+- Robots: https://myskywish.com/robots.txt
+- Structured Data: Embedded JSON-LD (`WebSite`, `VideoGame`, `SoftwareSourceCode`, `WebPage`, `City`) across https://myskywish.com/ and `/city-3d/*`
