@@ -12,7 +12,7 @@
 
 ## Core Experience
 
-- Explore an interactive 3D Earth with real-time day/night lighting and enter any of 234 3D cities (88 Greater China cities and 146 international cities, including Nanjing, Hangzhou, Yangzhou, Shanghai, Beijing, Edinburgh, Tokyo, New York, Paris, London, and Sydney).
+- Open directly into your local or nearest 3D night city and switch across 234 cities worldwide (88 Greater China cities and 146 international cities, including Nanjing, Hangzhou, Yangzhou, Shanghai, Beijing, Edinburgh, Tokyo, New York, Paris, London, and Sydney).
 - Release a glowing 3D paper sky lantern carrying a wish into a city's night sky.
 - Open drifting lanterns released by other visitors and leave replies.
 - Browse community guidelines at https://myskywish.com/guidelines and privacy boundaries at https://myskywish.com/privacy.
